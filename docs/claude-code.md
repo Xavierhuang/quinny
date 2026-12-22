@@ -1,9 +1,9 @@
 # Using Quinny with Claude Code
 
 Quinny is a normal CLI on your PATH, so [Claude Code](https://claude.com/claude-code)
-can use it the moment it's installed — no plugin required. Its job is to
-**verify** the code Claude writes against a contract, not to write code (Claude is
-better at that alone). Three levels, cheapest first.
+can run it directly from the terminal. Use `quinny verify` to check the code
+Claude writes against your acceptance criteria. For a standalone Python file,
+you can also try [automated repair with a local model](repair.md).
 
 ## 0. It already works (nothing to set up)
 
@@ -46,8 +46,8 @@ Quinny at the right time:
 ```markdown
 ## Quinny (verify correctness-critical logic)
 
-`quinny` is installed. It VERIFIES code against acceptance criteria — it does not
-write code. Use it ONLY where correctness matters: pricing, cart/checkout math,
+`quinny` is installed. Use `quinny verify` to test code against acceptance criteria.
+Use it for behavior you can test, including pricing, cart/checkout math,
 business rules, state machines, validation, auth, parsing, calculations. Do NOT
 use it for UI, styling, static pages, simple scripts, or one-off edits.
 

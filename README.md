@@ -1,71 +1,48 @@
-# Quinny
+# Quinny — AI Code Verification and Automated Repair
 
-**An executable specification language.**
+Quinny is an open-source CLI for checking AI-generated code against your
+acceptance criteria. Write an executable specification in a `.qn` file,
+review the tests, and run them on every change. With a saved suite, verification
+works offline without an API key.
 
-[Try the offline example](#quickstart) · [Use Quinny in CI](docs/ci.md) · [Language reference](docs/LANGUAGE_SPEC.md)
+[Interactive demo](https://lingcode.dev/quinny/) · [Run locally](#quickstart) · [Python repair](docs/repair.md) · [Claude Code](docs/claude-code.md) · [Set up CI](docs/ci.md) · [Language reference](docs/LANGUAGE_SPEC.md)
 
-![The Quinny verify loop](docs/quinnyloop.png)
+**What happens when a check fails?** In the [Todo example](examples/todo),
+deleting a task makes a buggy store reuse an ID. `quinny verify` identifies
+the broken rule. For a standalone Python file, `quinny repair` can ask a local
+model to fix the function, rerun the suite, and save a separate candidate for
+review. An edit must pass every previously passing check plus at least one more.
 
-Created by **[LingCode Baby](https://lingcode.dev/baby.html)** — a macOS IDE
-that embeds Quinny as its built-in verify loop.
+**[QuinnyBench results](#local-model-repair-on-quinnybench)** · On 40 Python
+tasks across three small Qwen models, the held-out check pass rate rose from
+**49.45% to 70.74%** with optional larger-model handoff. Both strategies had a
+4,096-token cap per task. The full loop used 55.9% more tokens in practice.
+When we replayed the results offline and allowed only one repair by the original
+model within each task's previous token usage, the pass rate was **53.68%**.
 
-Describe *what* your software must do — its components and their concrete
-acceptance criteria — in a small, reviewable `.qn` file. Quinny turns those
-criteria into a runnable test suite and **verifies any implementation against
-them** — code written by a human or by any AI coding assistant, in Python,
-JavaScript, TypeScript, Go, or Swift. Write the contract once; enforce it forever, in any language, in CI.
+## How to verify AI-generated code
 
-```
-spec.qn ──► quinny verify ──► ✓/✗ per acceptance criterion, on ANY code, ANY language
-   │                │
-   │ reviewable     │ compiles your `test` criteria into a real test suite
-   │ contract       │ (pytest / node:test), runs it, gates the build
-```
+1. **Define the behavior.** Write a contract or use `quinny scaffold` to draft
+   a specification and module stub. Describe concrete rules such as what should
+   happen when a customer applies an invalid discount.
+2. **Test the implementation.** Run a reviewed suite against Python, JavaScript,
+   TypeScript, Go, or Swift. Each result maps to one acceptance criterion.
+3. **Fix failures and run again.** Give the report to a coding agent, edit
+   the code yourself, or use the [local llama.cpp repair loop](docs/repair.md)
+   for Python. Save the tests in version control for the next change.
 
-A `.qn` file is **not code that runs** — it's a structured, version-controllable
-statement of intent *and* the contract that decides whether an implementation
-satisfies it.
+![Quinny verifies an implementation against a contract and sends failures back for repair](docs/quinnyloop.png)
 
-## How it fits your dev cycle
-
-Modern agents (Claude Code, Cursor) already write code well — fast, one-shot.
-Quinny doesn't compete with that; it **holds the output to a contract you own.**
-
-**Don't want to write the contract?** You don't have to. `quinny scaffold "build me
-a store for selling trees"` scopes the part where correctness matters (the pricing,
-cart, and inventory *logic* — not the UI, which `verify` can't gate anyway), drafts
-the acceptance criteria, and stubs the module. You go straight to implement → verify.
-
-```
-write spec.qn  ──►  let any agent write/change the code  ──►  quinny verify  ──►  ✓ / ✗
-   (once)              (its strength — fast, one-shot)          (your gate)
-```
-
-| Instead of… | With Quinny |
-|---|---|
-| Re-reading the diff to check requirements still hold | `quinny verify` checks them, per criterion |
-| Hand-writing acceptance tests (the `mini_kv` contract → 147 lines) | generated from the spec you already wrote |
-| Re-prompting an LLM to "review this against the spec" every change | emit the suite **once**, run it free forever |
-| Re-specifying for each tool or model you try | one `.qn` gates them all, unchanged |
-
-**In real terms** (all measured, not estimated):
-
-- **~12 seconds** and **under a penny** to turn a spec into a ~140-line acceptance
-  suite — the same suite you'd otherwise hand-write in ~30 minutes.
-- **0.24 seconds** and **$0** to check *any* implementation against that committed
-  suite — no AI in the loop, every time, forever.
-
-**Say you try 10 implementations** before one sticks (you plus a couple of agents,
-iterating). Generate the contract *once* (~12 s, <1¢), then verify all ten — about
-**2.4 seconds total, $0**. Without it, you'd hand-write the tests once, or re-read
-all ten diffs against the spec yourself. And it keeps paying off: every later
-commit, refactor, or model swap is re-checked in a quarter-second, catching a broken
-requirement before it ships. Your AI cost scales with **spec changes, not commits** —
-50 pushes between spec edits still cost one ~12-second generation.
-
----
+Created by [LingCode Baby](https://lingcode.dev/baby.html), a macOS IDE that
+includes Quinny in its coding workflow.
 
 ## Install
+
+For `quinny repair`, JSON reports, and the examples on this page, follow the
+[source quickstart](#quickstart). The packaged v0.2.1 release predates these
+changes.
+
+### Packaged releases
 
 ```bash
 # One-liner — installs the Python-free binary on Apple Silicon, else falls back to pip:
@@ -77,16 +54,16 @@ pip install quinny
 
 The installer honors `QUINNY_METHOD=pip|binary`, `QUINNY_VERSION=vX.Y.Z`, and
 `QUINNY_PREFIX=<dir>`. Prebuilt binaries are attached to each
-[GitHub Release](https://github.com/Xavierhuang/quinny/releases). From source:
-`git clone … && cd quinny && pip install -e .`. Requires Python 3.10+.
+[GitHub Release](https://github.com/Xavierhuang/quinny/releases). The Python package requires Python 3.10 or newer.
 
 ## Quickstart
 
-Try [the Todo example](examples/todo) without a model or an API key. From a
-source checkout with Python 3.10 or newer, install Quinny in a virtual environment
-and run the saved tests.
+Try [the Todo example](examples/todo) without a model or an API key. With Git and
+Python 3.10 or newer, install the current source in a virtual environment.
 
 ```bash
+git clone https://github.com/Xavierhuang/quinny.git
+cd quinny
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
@@ -279,22 +256,9 @@ integrated tasks where a cheap model's one-shot is actually unreliable:
 | **fsheet** (formula engine, 17 tests) | 94% — a run drops to 65% | **100%** | 100% | 2.7× Haiku tokens |
 | **mini_sheet** (formula engine, 14 tests) | 70% — a run drops to **0/14** | **98%** | ~100% | 2.9× Haiku tokens |
 
-That's the useful claim: **Haiku + Quinny matches Opus one-shot at ~3× the cheap
-model's cost** — and the cheap model + loop is still far cheaper than an Opus call.
-Full method + all nine tested tasks in
-[`benchmarks/opus_comparison.md`](benchmarks/opus_comparison.md).
-
-**The loop makes cheap models frontier-reliable.** One-shot, a cheap model
-sometimes ships silent 0/14 failures; the loop turns those into an objective fix
-signal and lands at correct every time. The keep-best guard means no run ever
-regresses below its own one-shot — the catastrophic 0/14 cannot survive the loop.
-You pay ~2-3× to never ship the broken half — insurance where a wrong answer is
-expensive: checkout math, pricing engines, compliance logic.
-
-**Cheap-and-verified matches Opus-and-nothing at a fraction of the cost.**
-Nine tasks across four regimes confirmed the pattern. So the pitch is simple:
-you don't need a frontier model to ship frontier-quality code — you need a
-cheap model plus a contract it can't cheat on.
+On these two tasks, the Haiku loop reached 98–100% of checks at 2.7–2.9
+times Haiku's one-shot token usage. These results depend on the task and suite.
+See the [full comparison across nine tasks](benchmarks/opus_comparison.md).
 
 ### Local model repair on QuinnyBench
 
