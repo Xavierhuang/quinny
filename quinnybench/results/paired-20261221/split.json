@@ -1,0 +1,2472 @@
+[
+  {
+    "task": "001-shipping-cost",
+    "category": "business-rules",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_weight_0_returns_5",
+        "split": "hidden"
+      },
+      {
+        "index": 2,
+        "name": "test_weight_half_kg_returns_5",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_weight_1kg_returns_5",
+        "split": "hidden"
+      },
+      {
+        "index": 4,
+        "name": "test_weight_1_5kg_returns_5_75",
+        "split": "public"
+      },
+      {
+        "index": 5,
+        "name": "test_weight_5kg_returns_11",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_weight_10kg_returns_18_50",
+        "split": "public"
+      },
+      {
+        "index": 7,
+        "name": "test_weight_10_5kg_returns_21",
+        "split": "hidden"
+      },
+      {
+        "index": 8,
+        "name": "test_weight_25kg_returns_50",
+        "split": "public"
+      },
+      {
+        "index": 9,
+        "name": "test_negative_weight_raises_valueerror",
+        "split": "public"
+      },
+      {
+        "index": 10,
+        "name": "test_non_numeric_raises_typeerror",
+        "split": "hidden"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "3296814f6d4a3be9dfbceedd080e299c9cb68d7efba4544a495314f8eec440d7",
+      "prompt.md": "67a519f62af9351eb548a84756649617b37a1e407527714a8161346633bd428c",
+      "suite.py": "118b09c156ad8e14c259e8a6c2424c0a5015e1e75b17975d7a9b651cf10b97dd"
+    }
+  },
+  {
+    "task": "002-luhn-check",
+    "category": "validators",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_valid_visa_returns_true",
+        "split": "hidden"
+      },
+      {
+        "index": 2,
+        "name": "test_wrong_last_digit_returns_false",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_classical_luhn_test_string_returns_true",
+        "split": "public"
+      },
+      {
+        "index": 4,
+        "name": "test_visa_with_spaces_returns_true",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_visa_with_hyphens_returns_true",
+        "split": "public"
+      },
+      {
+        "index": 6,
+        "name": "test_empty_string_returns_false",
+        "split": "hidden"
+      },
+      {
+        "index": 7,
+        "name": "test_alphabetic_returns_false",
+        "split": "public"
+      },
+      {
+        "index": 8,
+        "name": "test_single_digit_returns_false",
+        "split": "hidden"
+      },
+      {
+        "index": 9,
+        "name": "test_non_string_raises_typeerror",
+        "split": "public"
+      },
+      {
+        "index": 10,
+        "name": "test_none_raises_typeerror",
+        "split": "hidden"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "80c98a622cea0bb1c7d80bba29f22a6b3fd1db1b16ad085f48bf221ddca3fd12",
+      "prompt.md": "4089dd02cf79be2219d4619295a490f12a223f27a4e3e006d45c7e597749f770",
+      "suite.py": "7e5eb62dbc411901c5002492cd001b60aa6d270f51cec4968ce39880ad5ffb59"
+    }
+  },
+  {
+    "task": "003-traffic-light",
+    "category": "state-machines",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_fresh_light_is_red",
+        "split": "hidden"
+      },
+      {
+        "index": 2,
+        "name": "test_one_tick_yields_green",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_two_ticks_yield_yellow",
+        "split": "hidden"
+      },
+      {
+        "index": 4,
+        "name": "test_three_ticks_return_to_red",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_seven_ticks_yield_green",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_reset_from_yellow_returns_to_red",
+        "split": "public"
+      },
+      {
+        "index": 7,
+        "name": "test_reset_from_red_stays_red",
+        "split": "public"
+      },
+      {
+        "index": 8,
+        "name": "test_constructor_with_arg_raises_typeerror",
+        "split": "public"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "b565ae0e2e24c8c28b917ffe9dd682b8c845777731e20f0b0aa94521f65c1e1a",
+      "prompt.md": "fbbb41ad5aeae5c73f38c9d548bec96080acba6d7dd4a801a8cf3424c7edcc0c",
+      "suite.py": "b3a7ce0416e55d22a5b983996f6349ded42aa40897c4220837d8d9c797dddc15"
+    }
+  },
+  {
+    "task": "004-semver-parse",
+    "category": "parsers",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_1_0_0",
+        "split": "public"
+      },
+      {
+        "index": 2,
+        "name": "test_1_2_3",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_prerelease_alpha",
+        "split": "hidden"
+      },
+      {
+        "index": 4,
+        "name": "test_prerelease_alpha_1",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_buildmetadata_build_5",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_prerelease_and_buildmetadata",
+        "split": "hidden"
+      },
+      {
+        "index": 7,
+        "name": "test_leading_zero_raises_valueerror",
+        "split": "public"
+      },
+      {
+        "index": 8,
+        "name": "test_missing_patch_raises_valueerror",
+        "split": "hidden"
+      },
+      {
+        "index": 9,
+        "name": "test_trailing_dot_after_patch_raises_valueerror",
+        "split": "hidden"
+      },
+      {
+        "index": 10,
+        "name": "test_empty_string_raises_valueerror",
+        "split": "public"
+      },
+      {
+        "index": 11,
+        "name": "test_non_string_raises_typeerror",
+        "split": "public"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "dad56835f42c688880923fa032f7460d26759c5496a877ab0e30c42d1c060efc",
+      "prompt.md": "f37a201766b02d1220a50c660771981e24cbc8a2c1e06ec42e1b9a572a8f85fa",
+      "suite.py": "b04de73b4c385883e80d1b0b8e5b9a746347960551f097910ad029897f1c2251"
+    }
+  },
+  {
+    "task": "005-flatten-dict",
+    "category": "data-transforms",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_empty_dict_returns_empty",
+        "split": "hidden"
+      },
+      {
+        "index": 2,
+        "name": "test_single_top_level_key",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_two_level_nesting",
+        "split": "public"
+      },
+      {
+        "index": 4,
+        "name": "test_three_level_nesting",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_non_dict_values_are_preserved",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_keys_containing_separator_are_preserved",
+        "split": "public"
+      },
+      {
+        "index": 7,
+        "name": "test_empty_inner_dict_disappears",
+        "split": "public"
+      },
+      {
+        "index": 8,
+        "name": "test_custom_separator",
+        "split": "hidden"
+      },
+      {
+        "index": 9,
+        "name": "test_non_dict_raises_typeerror",
+        "split": "hidden"
+      },
+      {
+        "index": 10,
+        "name": "test_none_raises_typeerror",
+        "split": "public"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "3cf6080d64fbad34648076a4e88d7b811c76e149ccc36894327f2016bb301745",
+      "prompt.md": "942a802083247bc08d4ae89da2f7a9e6ee682f275c50793559546c20ed3d2f4c",
+      "suite.py": "f73e2272c7522d0e26000b00c5568d683a9285a0efd89fe199935cc83ee551bb"
+    }
+  },
+  {
+    "task": "006-business-days",
+    "category": "date-time",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_zero_returns_weekday_unchanged",
+        "split": "hidden"
+      },
+      {
+        "index": 2,
+        "name": "test_zero_returns_weekend_unchanged",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_friday_plus_one_is_monday",
+        "split": "public"
+      },
+      {
+        "index": 4,
+        "name": "test_friday_plus_two_is_tuesday",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_friday_plus_five_is_next_friday",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_saturday_plus_one_is_monday",
+        "split": "hidden"
+      },
+      {
+        "index": 7,
+        "name": "test_sunday_plus_one_is_monday",
+        "split": "public"
+      },
+      {
+        "index": 8,
+        "name": "test_saturday_plus_two_is_tuesday",
+        "split": "public"
+      },
+      {
+        "index": 9,
+        "name": "test_monday_minus_one_is_previous_friday",
+        "split": "public"
+      },
+      {
+        "index": 10,
+        "name": "test_monday_minus_three_is_previous_wednesday",
+        "split": "public"
+      },
+      {
+        "index": 11,
+        "name": "test_non_date_raises_typeerror",
+        "split": "hidden"
+      },
+      {
+        "index": 12,
+        "name": "test_non_int_n_raises_typeerror",
+        "split": "hidden"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "a74666c6c7d16bdb149a7b1c7abf6055cbcb6516065ccc797ec5ee2a2fb2a751",
+      "prompt.md": "3f3b2682b74f19fea452dcd19c5fdd694cf4f873a0457e293bd97d641870af31",
+      "suite.py": "91ee40df47d8c3530ea4f7261c2ebe215fbbb9f32521b5a578378d9c106ec281"
+    }
+  },
+  {
+    "task": "007-lru-cache",
+    "category": "small-algorithms",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_new_cache_has_size_zero",
+        "split": "hidden"
+      },
+      {
+        "index": 2,
+        "name": "test_put_and_size",
+        "split": "hidden"
+      },
+      {
+        "index": 3,
+        "name": "test_get_returns_value",
+        "split": "hidden"
+      },
+      {
+        "index": 4,
+        "name": "test_get_missing_raises_keyerror",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_put_existing_key_replaces_value",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_put_existing_key_does_not_grow",
+        "split": "public"
+      },
+      {
+        "index": 7,
+        "name": "test_eviction_when_over_capacity",
+        "split": "public"
+      },
+      {
+        "index": 8,
+        "name": "test_get_renews_recency",
+        "split": "public"
+      },
+      {
+        "index": 9,
+        "name": "test_capacity_zero_raises_valueerror",
+        "split": "public"
+      },
+      {
+        "index": 10,
+        "name": "test_negative_capacity_raises_valueerror",
+        "split": "hidden"
+      },
+      {
+        "index": 11,
+        "name": "test_non_int_capacity_raises_typeerror",
+        "split": "public"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "60efa4021613b7fb554a90ea9247d649d94a7fd01e829c6b23f87643b3bc001a",
+      "prompt.md": "46a8361a7b71d78f1f32feccdcefc0ffc01f573003869965235aaf86b3a6e327",
+      "suite.py": "4463f649eadff4118b26991004307cb9c4a895e18cab737586430e1627062fbb"
+    }
+  },
+  {
+    "task": "008-parse-args",
+    "category": "cli-args",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_empty_argv",
+        "split": "public"
+      },
+      {
+        "index": 2,
+        "name": "test_single_positional",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_long_flag",
+        "split": "hidden"
+      },
+      {
+        "index": 4,
+        "name": "test_short_flag",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_long_option_equals_value",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_mixed_tokens",
+        "split": "hidden"
+      },
+      {
+        "index": 7,
+        "name": "test_double_dash_ends_options",
+        "split": "public"
+      },
+      {
+        "index": 8,
+        "name": "test_positional_before_double_dash_preserved",
+        "split": "public"
+      },
+      {
+        "index": 9,
+        "name": "test_later_option_overrides_earlier",
+        "split": "hidden"
+      },
+      {
+        "index": 10,
+        "name": "test_non_list_raises_typeerror",
+        "split": "public"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "31b2c9a5b2804996ef97dcb357d1499399766da64aa66515a17bf929b525f793",
+      "prompt.md": "f6265617b233b1503be9c4ba41283c33ecb6014fd5f07931edcb84aa099c7c43",
+      "suite.py": "8b200dde09a5e4749a6acf4af86c95780517a0249ddd95ad685a519ffd6a5bc5"
+    }
+  },
+  {
+    "task": "009-tax-brackets",
+    "category": "business-rules",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_zero_income_zero_tax",
+        "split": "public"
+      },
+      {
+        "index": 2,
+        "name": "test_10000_pays_1000",
+        "split": "hidden"
+      },
+      {
+        "index": 3,
+        "name": "test_40000_pays_4600",
+        "split": "public"
+      },
+      {
+        "index": 4,
+        "name": "test_100000_pays_18100",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_165000_pays_33700",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_200000_pays_44900",
+        "split": "hidden"
+      },
+      {
+        "index": 7,
+        "name": "test_bracket_boundary_overflow",
+        "split": "public"
+      },
+      {
+        "index": 8,
+        "name": "test_negative_income_raises_valueerror",
+        "split": "public"
+      },
+      {
+        "index": 9,
+        "name": "test_non_numeric_raises_typeerror",
+        "split": "hidden"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "2f4098e4af10bd6acf6d9f707067fa44a2e54e9e95e9e09770604635b27f0e06",
+      "prompt.md": "805b3fb5e488484d95901a7f85f1803a3acb4497dab2303dcd4cc341f308f063",
+      "suite.py": "648ee482938a202dd0cc4660d227b50c710fa50cc4630a9f4d7e33d32d9a5402"
+    }
+  },
+  {
+    "task": "010-password-policy",
+    "category": "validators",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_strong_password_returns_empty",
+        "split": "public"
+      },
+      {
+        "index": 2,
+        "name": "test_empty_string_fails_every_rule",
+        "split": "hidden"
+      },
+      {
+        "index": 3,
+        "name": "test_short_but_full_char_types_fails_min_length_only",
+        "split": "hidden"
+      },
+      {
+        "index": 4,
+        "name": "test_missing_upper",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_missing_lower",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_missing_digit",
+        "split": "public"
+      },
+      {
+        "index": 7,
+        "name": "test_missing_special",
+        "split": "hidden"
+      },
+      {
+        "index": 8,
+        "name": "test_weak_four_char_fails_four_rules",
+        "split": "public"
+      },
+      {
+        "index": 9,
+        "name": "test_non_string_raises_typeerror",
+        "split": "public"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "2d091e9c7ce69717bec5a8619b06ae6088539ccfa1b2fced84fcaa1131ee28a0",
+      "prompt.md": "8d1c12f22f1016f111d3dac193f4e330f06f67f7e30ed008069e1aec6cf1ba7d",
+      "suite.py": "df8bd7d43e9732bf8bd8d69c4a176a3d8278f4f945276eea2557424760ff407d"
+    }
+  },
+  {
+    "task": "011-order-lifecycle",
+    "category": "state-machines",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_new_order_is_pending",
+        "split": "public"
+      },
+      {
+        "index": 2,
+        "name": "test_pay_moves_to_paid",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_pay_then_ship_reaches_shipped",
+        "split": "public"
+      },
+      {
+        "index": 4,
+        "name": "test_pay_then_ship_then_deliver_reaches_delivered",
+        "split": "public"
+      },
+      {
+        "index": 5,
+        "name": "test_cancel_from_pending_moves_to_cancelled",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_pay_then_cancel_moves_to_cancelled",
+        "split": "public"
+      },
+      {
+        "index": 7,
+        "name": "test_ship_from_pending_raises_runtimeerror",
+        "split": "hidden"
+      },
+      {
+        "index": 8,
+        "name": "test_deliver_from_pending_raises_runtimeerror",
+        "split": "hidden"
+      },
+      {
+        "index": 9,
+        "name": "test_deliver_from_paid_raises_runtimeerror",
+        "split": "public"
+      },
+      {
+        "index": 10,
+        "name": "test_pay_after_paid_raises_runtimeerror",
+        "split": "hidden"
+      },
+      {
+        "index": 11,
+        "name": "test_pay_after_cancelled_raises_runtimeerror",
+        "split": "hidden"
+      },
+      {
+        "index": 12,
+        "name": "test_constructor_with_arg_raises_typeerror",
+        "split": "hidden"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "2df1f7c0eeefd7dfa2ddfbd2b0439820ec026deb5e880adf8ddfe4e6014b18e3",
+      "prompt.md": "ccc7312a55e5c8f133b209a26b2c5f1616af3683358f55bf49373004a9576361",
+      "suite.py": "bff3e710e8a5bf297519208c0ce887d3818945a62cc3548f7b4c5b486afd9d72"
+    }
+  },
+  {
+    "task": "012-query-string",
+    "category": "parsers",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_empty_string",
+        "split": "hidden"
+      },
+      {
+        "index": 2,
+        "name": "test_single_pair",
+        "split": "hidden"
+      },
+      {
+        "index": 3,
+        "name": "test_two_pairs",
+        "split": "public"
+      },
+      {
+        "index": 4,
+        "name": "test_repeated_key_preserves_order",
+        "split": "public"
+      },
+      {
+        "index": 5,
+        "name": "test_key_without_equals",
+        "split": "public"
+      },
+      {
+        "index": 6,
+        "name": "test_key_with_bare_equals",
+        "split": "public"
+      },
+      {
+        "index": 7,
+        "name": "test_percent_encoded_value",
+        "split": "hidden"
+      },
+      {
+        "index": 8,
+        "name": "test_plus_decodes_to_space",
+        "split": "hidden"
+      },
+      {
+        "index": 9,
+        "name": "test_non_string_raises_typeerror",
+        "split": "hidden"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "27c17941d41f0ded323f0771db42c3736178f268aa3f65a5c0f903e1290bd46e",
+      "prompt.md": "018b0d35a0c19280a4a1113090e8467ae1f01c91fa5b34feaeae7ee740939160",
+      "suite.py": "0df225f07fd598fe4e3e0a84056873a784f0187f23cabab01dde0e19a652078e"
+    }
+  },
+  {
+    "task": "013-group-by",
+    "category": "data-transforms",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_empty_list_returns_empty_dict",
+        "split": "public"
+      },
+      {
+        "index": 2,
+        "name": "test_single_row_forms_one_group",
+        "split": "hidden"
+      },
+      {
+        "index": 3,
+        "name": "test_two_rows_sharing_key_land_in_same_group",
+        "split": "hidden"
+      },
+      {
+        "index": 4,
+        "name": "test_distinct_key_values_split_into_groups",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_row_missing_key_raises_keyerror",
+        "split": "public"
+      },
+      {
+        "index": 6,
+        "name": "test_non_list_rows_raises_typeerror",
+        "split": "public"
+      },
+      {
+        "index": 7,
+        "name": "test_non_string_key_raises_typeerror",
+        "split": "hidden"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "86069ee5dfa6d101079cb707e9fb67138565609b7a581f57c8b3f01ecf47dfaf",
+      "prompt.md": "ba8f84d25b09f8d2657206a5d26bd3337778975a3216ade685bb8bff3bbc7729",
+      "suite.py": "91d3fb2508c22e5d10c7e5d364eba55f2091085ea180b0797a67754fe21429e2"
+    }
+  },
+  {
+    "task": "014-age-from-dob",
+    "category": "date-time",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_same_day_birth_is_zero",
+        "split": "public"
+      },
+      {
+        "index": 2,
+        "name": "test_age_increments_on_birthday",
+        "split": "hidden"
+      },
+      {
+        "index": 3,
+        "name": "test_day_before_birthday_is_pre_increment",
+        "split": "hidden"
+      },
+      {
+        "index": 4,
+        "name": "test_full_year_prior_to_birthday",
+        "split": "public"
+      },
+      {
+        "index": 5,
+        "name": "test_leap_dob_increments_on_march_1_in_non_leap_year",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_leap_dob_still_pre_increment_on_feb_28",
+        "split": "public"
+      },
+      {
+        "index": 7,
+        "name": "test_future_dob_raises_valueerror",
+        "split": "public"
+      },
+      {
+        "index": 8,
+        "name": "test_non_date_dob_raises_typeerror",
+        "split": "hidden"
+      },
+      {
+        "index": 9,
+        "name": "test_non_date_as_of_raises_typeerror",
+        "split": "hidden"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "86fa6a8796a8bcf62312a42ddce009ee159bccb1916acf1cddf9303d2a4c31ef",
+      "prompt.md": "9bf86822a76e77a7d44ea0e63b3380b6859b2b8aaf83acb66b13395664b13efa",
+      "suite.py": "5c35b68b5484147d18ffa0712fdb3ab4fc98829e15b983ed2584fcd9b639ca25"
+    }
+  },
+  {
+    "task": "015-interval-merge",
+    "category": "small-algorithms",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_empty_input",
+        "split": "hidden"
+      },
+      {
+        "index": 2,
+        "name": "test_single_interval_unchanged",
+        "split": "hidden"
+      },
+      {
+        "index": 3,
+        "name": "test_two_overlapping_merge",
+        "split": "public"
+      },
+      {
+        "index": 4,
+        "name": "test_two_touching_merge",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_gap_yields_two_intervals",
+        "split": "public"
+      },
+      {
+        "index": 6,
+        "name": "test_unsorted_input_is_sorted_before_merging",
+        "split": "public"
+      },
+      {
+        "index": 7,
+        "name": "test_canonical_leetcode_example",
+        "split": "public"
+      },
+      {
+        "index": 8,
+        "name": "test_non_list_raises_typeerror",
+        "split": "public"
+      },
+      {
+        "index": 9,
+        "name": "test_start_gt_end_raises_valueerror",
+        "split": "hidden"
+      },
+      {
+        "index": 10,
+        "name": "test_non_pair_sublist_raises_valueerror",
+        "split": "hidden"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "a3ecf41e8d552179d1ff2ed43f9d2390b449904b9cdebe95a262fc72f1ed983f",
+      "prompt.md": "fd35d8d4e9efd16ff2ce4e6d3ccad28e39c62de2f661ff48368c2c21ccc13f83",
+      "suite.py": "d3f32b10de793985da50247a9d79e56b1af871e1cf95b23c94345048cc3543e0"
+    }
+  },
+  {
+    "task": "016-subcommand",
+    "category": "cli-args",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_empty_argv",
+        "split": "hidden"
+      },
+      {
+        "index": 2,
+        "name": "test_single_bare_token_is_subcommand",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_two_bare_tokens_subcommand_then_positional",
+        "split": "hidden"
+      },
+      {
+        "index": 4,
+        "name": "test_flag_before_subcommand",
+        "split": "public"
+      },
+      {
+        "index": 5,
+        "name": "test_flag_after_subcommand",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_option_captured",
+        "split": "public"
+      },
+      {
+        "index": 7,
+        "name": "test_double_dash_ends_option_parsing",
+        "split": "hidden"
+      },
+      {
+        "index": 8,
+        "name": "test_positional_after_subcommand_preserved",
+        "split": "public"
+      },
+      {
+        "index": 9,
+        "name": "test_non_list_raises_typeerror",
+        "split": "hidden"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "c18b45e7dae9e8d6ed636c0e0f99538352ba26afb082a7d1d8b205dcd9c9d4fa",
+      "prompt.md": "79930f652b64520989ccc0c51ae14c2f1abfc0183943b6c1229cdbea499b9b71",
+      "suite.py": "86bb99f9199f1dba5ec9b6e5186f4da0c622a44c30fb60cb1736a66c117bcfe9"
+    }
+  },
+  {
+    "task": "017-proration",
+    "category": "business-rules",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_day_1_of_30_is_full",
+        "split": "public"
+      },
+      {
+        "index": 2,
+        "name": "test_last_day_of_30_is_one_day",
+        "split": "hidden"
+      },
+      {
+        "index": 3,
+        "name": "test_day_15_of_30",
+        "split": "public"
+      },
+      {
+        "index": 4,
+        "name": "test_full_31_day_month",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_full_28_day_month",
+        "split": "public"
+      },
+      {
+        "index": 6,
+        "name": "test_fractional_31_day_math",
+        "split": "hidden"
+      },
+      {
+        "index": 7,
+        "name": "test_zero_amount_returns_zero",
+        "split": "public"
+      },
+      {
+        "index": 8,
+        "name": "test_negative_amount_raises_valueerror",
+        "split": "hidden"
+      },
+      {
+        "index": 9,
+        "name": "test_day_below_1_raises_valueerror",
+        "split": "hidden"
+      },
+      {
+        "index": 10,
+        "name": "test_day_above_days_in_month_raises_valueerror",
+        "split": "public"
+      },
+      {
+        "index": 11,
+        "name": "test_bad_days_in_month_raises_valueerror",
+        "split": "hidden"
+      },
+      {
+        "index": 12,
+        "name": "test_non_numeric_amount_raises_typeerror",
+        "split": "hidden"
+      },
+      {
+        "index": 13,
+        "name": "test_non_int_day_raises_typeerror",
+        "split": "public"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "c94133da279ceda3693a9048cf16211e930b2a4036845588ec16fc4873525781",
+      "prompt.md": "4b8ec8ec6de2c74c2337c03abadc34bdfa85460980a3c9b224f4a22ad8af8157",
+      "suite.py": "5f71f800e7ca198d3904eac706138e51c3a8c0f3e2d859204da4e629ba9028b2"
+    }
+  },
+  {
+    "task": "018-elevator",
+    "category": "state-machines",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_fresh_state",
+        "split": "public"
+      },
+      {
+        "index": 2,
+        "name": "test_request_sets_up_direction",
+        "split": "hidden"
+      },
+      {
+        "index": 3,
+        "name": "test_tick_advances_one_floor_up",
+        "split": "public"
+      },
+      {
+        "index": 4,
+        "name": "test_reaching_target_pops_it",
+        "split": "public"
+      },
+      {
+        "index": 5,
+        "name": "test_no_pending_becomes_idle",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_duplicate_requests_do_not_stack",
+        "split": "hidden"
+      },
+      {
+        "index": 7,
+        "name": "test_fifo_serves_first_request_first",
+        "split": "hidden"
+      },
+      {
+        "index": 8,
+        "name": "test_fifo_continues_to_second_request",
+        "split": "hidden"
+      },
+      {
+        "index": 9,
+        "name": "test_request_zero_raises_valueerror",
+        "split": "public"
+      },
+      {
+        "index": 10,
+        "name": "test_request_above_max_raises_valueerror",
+        "split": "public"
+      },
+      {
+        "index": 11,
+        "name": "test_single_floor_elevator_raises_valueerror",
+        "split": "hidden"
+      },
+      {
+        "index": 12,
+        "name": "test_non_int_floors_raises_typeerror",
+        "split": "public"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "1aa5b02ccdbec9dc1d7a6ea64b1becb837279e1d02745065858f19ed4ba7f249",
+      "prompt.md": "ab4856479aa301d9c2c7af7c907cbc90c84331bb95c8e7ac2913cc748d831187",
+      "suite.py": "508dd4e576508e238053432f0ea419d984a2715e65b0a3bfc93b755596237404"
+    }
+  },
+  {
+    "task": "019-csv-row",
+    "category": "parsers",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_empty_string_yields_single_empty_field",
+        "split": "public"
+      },
+      {
+        "index": 2,
+        "name": "test_single_unquoted_field",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_three_comma_separated_fields",
+        "split": "hidden"
+      },
+      {
+        "index": 4,
+        "name": "test_empty_middle_field",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_trailing_empty_field",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_quoted_field_with_comma",
+        "split": "public"
+      },
+      {
+        "index": 7,
+        "name": "test_doubled_quote_decodes_to_single_quote",
+        "split": "public"
+      },
+      {
+        "index": 8,
+        "name": "test_unclosed_quote_raises_valueerror",
+        "split": "hidden"
+      },
+      {
+        "index": 9,
+        "name": "test_junk_after_closing_quote_raises_valueerror",
+        "split": "hidden"
+      },
+      {
+        "index": 10,
+        "name": "test_non_string_raises_typeerror",
+        "split": "public"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "8bfe08f64835d39b499ad2ec5ff28ca333c5b3d6b28740a69f2ab2cae1c7ddab",
+      "prompt.md": "3cf956313820be5f4121d7cf8df319391f4df31f9aad6c9492daf0e7d44b8755",
+      "suite.py": "b4a77ee4ea13afd32e9cc6578528ee3a73224dc7315ff5020f74afc7af30c935"
+    }
+  },
+  {
+    "task": "020-email",
+    "category": "validators",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_simple_valid",
+        "split": "public"
+      },
+      {
+        "index": 2,
+        "name": "test_dotted_local_part",
+        "split": "hidden"
+      },
+      {
+        "index": 3,
+        "name": "test_plus_tag",
+        "split": "public"
+      },
+      {
+        "index": 4,
+        "name": "test_multi_label_tld",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_leading_dot_local_rejected",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_trailing_dot_local_rejected",
+        "split": "public"
+      },
+      {
+        "index": 7,
+        "name": "test_consecutive_dots_local_rejected",
+        "split": "hidden"
+      },
+      {
+        "index": 8,
+        "name": "test_domain_without_dot_rejected",
+        "split": "public"
+      },
+      {
+        "index": 9,
+        "name": "test_leading_hyphen_label_rejected",
+        "split": "hidden"
+      },
+      {
+        "index": 10,
+        "name": "test_trailing_hyphen_label_rejected",
+        "split": "hidden"
+      },
+      {
+        "index": 11,
+        "name": "test_empty_string_rejected",
+        "split": "public"
+      },
+      {
+        "index": 12,
+        "name": "test_empty_local_rejected",
+        "split": "hidden"
+      },
+      {
+        "index": 13,
+        "name": "test_empty_domain_rejected",
+        "split": "public"
+      },
+      {
+        "index": 14,
+        "name": "test_non_string_raises_typeerror",
+        "split": "public"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "04d8679e1736d75051f4db3dbf6d4c9c2d85c80a9448a36472d156859095ee6f",
+      "prompt.md": "4980b27d037fbefe4c7536aa5de560797100f68802c4a47dfd4fb98b2fe02703",
+      "suite.py": "dc28857b183232128c023fbb59975f7e08b818718548bb261f0e7be6c03bf84e"
+    }
+  },
+  {
+    "task": "021-dedupe",
+    "category": "data-transforms",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_empty_list_returns_empty_list",
+        "split": "hidden"
+      },
+      {
+        "index": 2,
+        "name": "test_all_unique_unchanged",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_adjacent_duplicates_collapse",
+        "split": "hidden"
+      },
+      {
+        "index": 4,
+        "name": "test_non_adjacent_duplicates_first_kept",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_order_of_first_occurrences_preserved",
+        "split": "public"
+      },
+      {
+        "index": 6,
+        "name": "test_int_and_str_with_same_repr_stay_distinct",
+        "split": "public"
+      },
+      {
+        "index": 7,
+        "name": "test_non_list_raises_typeerror",
+        "split": "hidden"
+      },
+      {
+        "index": 8,
+        "name": "test_unhashable_elements_raise_typeerror",
+        "split": "public"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "a900fc0250f0f62f59a6e1f7362f4c3b14cd8a150d8ea3dbdaea7c32ada2ad50",
+      "prompt.md": "0878818efc059d12dd829d4b610ada4336afebe5898458308f47a5fe9a9f4adc",
+      "suite.py": "83aac61006d5a85b2af27241873a7390a866c0c4b94d23ac1f29c98b25f18d86"
+    }
+  },
+  {
+    "task": "022-iso-week",
+    "category": "date-time",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_monday_2024_01_01",
+        "split": "hidden"
+      },
+      {
+        "index": 2,
+        "name": "test_sunday_2024_01_07",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_monday_2024_01_08",
+        "split": "public"
+      },
+      {
+        "index": 4,
+        "name": "test_sunday_2023_01_01_is_iso_2022_week_52",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_tuesday_2024_12_31_is_iso_2025_week_1",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_thursday_2020_12_31_is_week_53",
+        "split": "hidden"
+      },
+      {
+        "index": 7,
+        "name": "test_non_date_raises_typeerror",
+        "split": "public"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "de0d7f0d1f796b6db42690b38daf0b46cd066aa098bc0d8ca4f7c0033025f334",
+      "prompt.md": "857303cc3d4c1b0cadd9f07eac32c2bcf9cadf4b535983a8c4bb1d6b1ac37bef",
+      "suite.py": "09cd0c79cf5f6caf9137b60e65b625c276796732d7ffebdaffe6fb32c469c180"
+    }
+  },
+  {
+    "task": "023-topo-sort",
+    "category": "small-algorithms",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_empty_dict",
+        "split": "public"
+      },
+      {
+        "index": 2,
+        "name": "test_single_node_no_deps",
+        "split": "hidden"
+      },
+      {
+        "index": 3,
+        "name": "test_a_depends_on_b",
+        "split": "hidden"
+      },
+      {
+        "index": 4,
+        "name": "test_chain_a_b_c",
+        "split": "public"
+      },
+      {
+        "index": 5,
+        "name": "test_diamond",
+        "split": "public"
+      },
+      {
+        "index": 6,
+        "name": "test_implicit_leaf",
+        "split": "hidden"
+      },
+      {
+        "index": 7,
+        "name": "test_independent_nodes_sort_alphabetically",
+        "split": "hidden"
+      },
+      {
+        "index": 8,
+        "name": "test_cycle_raises_valueerror",
+        "split": "public"
+      },
+      {
+        "index": 9,
+        "name": "test_self_loop_raises_valueerror",
+        "split": "public"
+      },
+      {
+        "index": 10,
+        "name": "test_non_dict_raises_typeerror",
+        "split": "hidden"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "379e74e122d300f127115aeef250819d8e7772a43f68020b401c53a5d9102f1d",
+      "prompt.md": "4cd19530084077ccd5ac554f73d26173ce30ff6669221164aedbbe0b32d4805b",
+      "suite.py": "5e7f8eca0998228c4c5bc5aee311d5cb6d2939fb2914468a372fe51391fa19b5"
+    }
+  },
+  {
+    "task": "024-env-fallback",
+    "category": "cli-args",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_no_sources_uses_defaults",
+        "split": "public"
+      },
+      {
+        "index": 2,
+        "name": "test_argv_overrides_default",
+        "split": "hidden"
+      },
+      {
+        "index": 3,
+        "name": "test_env_overrides_default",
+        "split": "public"
+      },
+      {
+        "index": 4,
+        "name": "test_argv_wins_over_env",
+        "split": "public"
+      },
+      {
+        "index": 5,
+        "name": "test_multiple_defaulted_keys",
+        "split": "public"
+      },
+      {
+        "index": 6,
+        "name": "test_dashed_key_maps_to_underscored_env",
+        "split": "hidden"
+      },
+      {
+        "index": 7,
+        "name": "test_non_list_argv_raises_typeerror",
+        "split": "hidden"
+      },
+      {
+        "index": 8,
+        "name": "test_non_dict_env_raises_typeerror",
+        "split": "hidden"
+      },
+      {
+        "index": 9,
+        "name": "test_non_dict_defaults_raises_typeerror",
+        "split": "hidden"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "1de528b4321dc8d37717b7bc120a59a6c6ffe5ea0f136c55d5147d4622fc3998",
+      "prompt.md": "3c19483353f846a59a6a6df57aeeaf2c374581fef443aa334c96e2864eb62599",
+      "suite.py": "0c6c7c549351c1feaa2aa5f9492cf11d0d548a07321ac5a6f88814132796c260"
+    }
+  },
+  {
+    "task": "025-discount-stacking",
+    "category": "business-rules",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_no_discounts_unchanged",
+        "split": "public"
+      },
+      {
+        "index": 2,
+        "name": "test_single_stackable_percent",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_single_stackable_flat",
+        "split": "public"
+      },
+      {
+        "index": 4,
+        "name": "test_two_stackable_percents_multiply",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_two_stackable_flats_sum",
+        "split": "public"
+      },
+      {
+        "index": 6,
+        "name": "test_non_stackable_best_wins",
+        "split": "hidden"
+      },
+      {
+        "index": 7,
+        "name": "test_non_stackable_applies_before_stackables",
+        "split": "hidden"
+      },
+      {
+        "index": 8,
+        "name": "test_over_discount_clamps_to_zero",
+        "split": "hidden"
+      },
+      {
+        "index": 9,
+        "name": "test_zero_subtotal",
+        "split": "hidden"
+      },
+      {
+        "index": 10,
+        "name": "test_negative_subtotal_raises_valueerror",
+        "split": "public"
+      },
+      {
+        "index": 11,
+        "name": "test_unknown_discount_type_raises_valueerror",
+        "split": "public"
+      },
+      {
+        "index": 12,
+        "name": "test_non_list_discounts_raises_typeerror",
+        "split": "hidden"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "2bfe52431b938f781c2f6b3d9e6f381391cd1ab4592baf91981df185365621ba",
+      "prompt.md": "4142eede53f595fdff3c6ee45a07e2bc6891f36daadb6b9adfcf2a995e9efeae",
+      "suite.py": "c7d602b84aef3bbff3c8b798ab65111e07843b28d9da0c54709008c1743e753b"
+    }
+  },
+  {
+    "task": "026-tcp-handshake",
+    "category": "state-machines",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_fresh_is_closed",
+        "split": "hidden"
+      },
+      {
+        "index": 2,
+        "name": "test_open_moves_to_syn_sent",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_syn_ack_moves_to_established",
+        "split": "hidden"
+      },
+      {
+        "index": 4,
+        "name": "test_close_from_established_moves_to_closed",
+        "split": "public"
+      },
+      {
+        "index": 5,
+        "name": "test_full_cycle_returns_to_closed",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_syn_ack_from_closed_raises",
+        "split": "hidden"
+      },
+      {
+        "index": 7,
+        "name": "test_close_from_closed_raises",
+        "split": "hidden"
+      },
+      {
+        "index": 8,
+        "name": "test_open_from_syn_sent_raises",
+        "split": "public"
+      },
+      {
+        "index": 9,
+        "name": "test_open_from_established_raises",
+        "split": "public"
+      },
+      {
+        "index": 10,
+        "name": "test_close_from_syn_sent_raises",
+        "split": "hidden"
+      },
+      {
+        "index": 11,
+        "name": "test_constructor_with_arg_raises_typeerror",
+        "split": "public"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "41f2cfd025112c3b74fe6c9523f81302e028214ab79ed71d1bba6856fd54ee83",
+      "prompt.md": "4ccb56dd2261dd9f62911f48ac558b6715eb1b8301e6bae0cca81984cf83dc7b",
+      "suite.py": "612df600a6ca3e147f7878d6506a894c3302e3a23d275586a739e5b180285f71"
+    }
+  },
+  {
+    "task": "027-ini-parse",
+    "category": "parsers",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_empty_string_returns_empty_dict",
+        "split": "hidden"
+      },
+      {
+        "index": 2,
+        "name": "test_single_section_one_kv",
+        "split": "hidden"
+      },
+      {
+        "index": 3,
+        "name": "test_multiple_sections_and_keys",
+        "split": "public"
+      },
+      {
+        "index": 4,
+        "name": "test_whitespace_around_key_and_value_stripped",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_semicolon_comments_ignored",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_hash_comments_ignored",
+        "split": "hidden"
+      },
+      {
+        "index": 7,
+        "name": "test_blank_lines_ignored",
+        "split": "public"
+      },
+      {
+        "index": 8,
+        "name": "test_duplicate_key_last_wins",
+        "split": "public"
+      },
+      {
+        "index": 9,
+        "name": "test_keys_before_section_go_to_empty_section",
+        "split": "public"
+      },
+      {
+        "index": 10,
+        "name": "test_line_without_equals_raises_valueerror",
+        "split": "public"
+      },
+      {
+        "index": 11,
+        "name": "test_non_string_raises_typeerror",
+        "split": "hidden"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "023ad75a1bc1a0e7d7c6959d1d261df3e29cee0447e11423ce8f5af520e817db",
+      "prompt.md": "c128d4b5ef70a13f99b85bdae348976ab5b42267ccbbb27e4397876f4e21dcaa",
+      "suite.py": "c7b566fc4c59733fae6b6a300ecd4da6ab3b901269270d704480dde3e8b7c9bc"
+    }
+  },
+  {
+    "task": "028-phone-e164",
+    "category": "validators",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_common_us_11_digit",
+        "split": "hidden"
+      },
+      {
+        "index": 2,
+        "name": "test_uk_12_digit",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_max_15_digit",
+        "split": "hidden"
+      },
+      {
+        "index": 4,
+        "name": "test_16_digit_rejected",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_missing_plus_rejected",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_bare_plus_rejected",
+        "split": "public"
+      },
+      {
+        "index": 7,
+        "name": "test_empty_string_rejected",
+        "split": "public"
+      },
+      {
+        "index": 8,
+        "name": "test_leading_zero_rejected",
+        "split": "public"
+      },
+      {
+        "index": 9,
+        "name": "test_non_digits_rejected",
+        "split": "hidden"
+      },
+      {
+        "index": 10,
+        "name": "test_non_string_raises_typeerror",
+        "split": "public"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "c8dd955e6623637cc7350248c99ab05dcfe874ac088598dc536749e4c7d3c12f",
+      "prompt.md": "650c4de28c0bfe2fdd66ea9f7767ad2c5557920d459d75f84ecba1470e40ff19",
+      "suite.py": "c87a2420ad07dff139bb3a87d2ff7d34d18173d51f3ea2e144741dd896e9c7cb"
+    }
+  },
+  {
+    "task": "029-top-k",
+    "category": "data-transforms",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_empty_list_returns_empty",
+        "split": "hidden"
+      },
+      {
+        "index": 2,
+        "name": "test_k_zero_returns_empty",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_classic_case",
+        "split": "public"
+      },
+      {
+        "index": 4,
+        "name": "test_k_greater_than_length_returns_all_sorted_desc",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_ties_preserve_first_occurrence_order",
+        "split": "public"
+      },
+      {
+        "index": 6,
+        "name": "test_custom_key_function",
+        "split": "hidden"
+      },
+      {
+        "index": 7,
+        "name": "test_negative_k_raises_valueerror",
+        "split": "public"
+      },
+      {
+        "index": 8,
+        "name": "test_non_int_k_raises_typeerror",
+        "split": "hidden"
+      },
+      {
+        "index": 9,
+        "name": "test_non_list_items_raises_typeerror",
+        "split": "hidden"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "833ef27f3ecfbd5059a34fef699fd6c35a022093bbb379b9ff4082adf882eb46",
+      "prompt.md": "988c3502a829e0e471d57f85cd5f36835c2e70458631b226d53589994c0ee16e",
+      "suite.py": "222da042a1b59aea7008031f38225f000d0f7a2269170e49e4bc8b9633fa62a4"
+    }
+  },
+  {
+    "task": "030-weekend-count",
+    "category": "date-time",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_mon_to_fri_returns_0",
+        "split": "hidden"
+      },
+      {
+        "index": 2,
+        "name": "test_mon_to_sun_returns_2",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_saturday_alone",
+        "split": "hidden"
+      },
+      {
+        "index": 4,
+        "name": "test_sunday_alone",
+        "split": "public"
+      },
+      {
+        "index": 5,
+        "name": "test_sat_to_mon",
+        "split": "public"
+      },
+      {
+        "index": 6,
+        "name": "test_full_week_mon_to_mon",
+        "split": "hidden"
+      },
+      {
+        "index": 7,
+        "name": "test_two_weeks",
+        "split": "public"
+      },
+      {
+        "index": 8,
+        "name": "test_same_wednesday_twice",
+        "split": "hidden"
+      },
+      {
+        "index": 9,
+        "name": "test_end_before_start_raises_valueerror",
+        "split": "public"
+      },
+      {
+        "index": 10,
+        "name": "test_non_date_start_raises_typeerror",
+        "split": "hidden"
+      },
+      {
+        "index": 11,
+        "name": "test_non_date_end_raises_typeerror",
+        "split": "hidden"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "1963dfcef69efbfb026f33afbba1a5e01b7531c020da9c1a7350fe01ea0480a4",
+      "prompt.md": "048a17ef6e4fd40f9af4e95b0f45337a86cb8774b46899b4795237a20fde9f7c",
+      "suite.py": "974aea66269c6f79de07306094366c4d6723e94b048acdd59f3d36474fe38bca"
+    }
+  },
+  {
+    "task": "031-window-max",
+    "category": "small-algorithms",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_classic_leetcode_example",
+        "split": "hidden"
+      },
+      {
+        "index": 2,
+        "name": "test_k_1_returns_copy",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_k_equal_len_returns_single_max",
+        "split": "hidden"
+      },
+      {
+        "index": 4,
+        "name": "test_single_element_k_1",
+        "split": "public"
+      },
+      {
+        "index": 5,
+        "name": "test_all_equal",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_k_zero_raises_valueerror",
+        "split": "public"
+      },
+      {
+        "index": 7,
+        "name": "test_k_greater_than_len_raises_valueerror",
+        "split": "hidden"
+      },
+      {
+        "index": 8,
+        "name": "test_empty_nums_raises_valueerror",
+        "split": "public"
+      },
+      {
+        "index": 9,
+        "name": "test_non_list_raises_typeerror",
+        "split": "public"
+      },
+      {
+        "index": 10,
+        "name": "test_non_int_k_raises_typeerror",
+        "split": "hidden"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "407124ef68ab59dfb42d591ec1c40e8f8564518c439fbed5d70a1b4aff6cc5f8",
+      "prompt.md": "69fd563d404506797d01704cf43fca539d79110f25cf85946e2714da305d79d1",
+      "suite.py": "36b63119b97e5d91e1bdda0666818bdf64fd1018f41f5fd01e2e5e254644a23b"
+    }
+  },
+  {
+    "task": "032-gnu-args",
+    "category": "cli-args",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_empty_argv",
+        "split": "hidden"
+      },
+      {
+        "index": 2,
+        "name": "test_long_flag",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_long_option_equals",
+        "split": "hidden"
+      },
+      {
+        "index": 4,
+        "name": "test_long_option_needing_value",
+        "split": "public"
+      },
+      {
+        "index": 5,
+        "name": "test_short_flag",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_short_option_needing_value",
+        "split": "public"
+      },
+      {
+        "index": 7,
+        "name": "test_positional_passes_through",
+        "split": "public"
+      },
+      {
+        "index": 8,
+        "name": "test_bare_double_dash_ends_options",
+        "split": "public"
+      },
+      {
+        "index": 9,
+        "name": "test_missing_value_raises_valueerror",
+        "split": "hidden"
+      },
+      {
+        "index": 10,
+        "name": "test_non_list_argv_raises_typeerror",
+        "split": "hidden"
+      },
+      {
+        "index": 11,
+        "name": "test_non_set_value_options_raises_typeerror",
+        "split": "hidden"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "3dfbcb5ca4b6e53fb37c6b40ecc872cf7594651b144b2ff611b4903565c3e618",
+      "prompt.md": "4c1607e228ea85f55bbf0cf5d232743e6bf18b0c6f695c49eed92c8a3fa3c454",
+      "suite.py": "a2896d3761e6749e897435bdef0b903bab6257954e50d4c2c674c6871d88b5b6"
+    }
+  },
+  {
+    "task": "033-insurance-premium",
+    "category": "business-rules",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_30_basic",
+        "split": "public"
+      },
+      {
+        "index": 2,
+        "name": "test_30_standard",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_30_premium",
+        "split": "hidden"
+      },
+      {
+        "index": 4,
+        "name": "test_24_basic_gets_1_5x",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_41_basic_gets_1_3x",
+        "split": "public"
+      },
+      {
+        "index": 6,
+        "name": "test_60_basic_still_1_3x",
+        "split": "public"
+      },
+      {
+        "index": 7,
+        "name": "test_61_basic_gets_1_8x",
+        "split": "public"
+      },
+      {
+        "index": 8,
+        "name": "test_25_boundary_is_1_0x_not_1_5x",
+        "split": "hidden"
+      },
+      {
+        "index": 9,
+        "name": "test_negative_age_raises_valueerror",
+        "split": "hidden"
+      },
+      {
+        "index": 10,
+        "name": "test_non_int_age_raises_typeerror",
+        "split": "hidden"
+      },
+      {
+        "index": 11,
+        "name": "test_unknown_tier_raises_valueerror",
+        "split": "hidden"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "f1f4cc6fc3dff48af2471716e01bf702b010b867794a93653f463879bfdf59a6",
+      "prompt.md": "c23265b4a7ff71e5bb4470ca2eab9ed1992e0a25da8b572fbe5fbbe6393037b3",
+      "suite.py": "eeb66d7a6cf0624843aa3a3dc7aa3204aa1f101e1b83d289b150cbe222d81aac"
+    }
+  },
+  {
+    "task": "034-vending-machine",
+    "category": "state-machines",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_fresh_balance_is_zero",
+        "split": "hidden"
+      },
+      {
+        "index": 2,
+        "name": "test_insert_coin_adds_to_balance",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_multiple_coins_accumulate",
+        "split": "public"
+      },
+      {
+        "index": 4,
+        "name": "test_select_exact_balance_returns_zero_change",
+        "split": "public"
+      },
+      {
+        "index": 5,
+        "name": "test_select_returns_change",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_balance_resets_after_dispense",
+        "split": "hidden"
+      },
+      {
+        "index": 7,
+        "name": "test_unknown_product_raises_keyerror",
+        "split": "hidden"
+      },
+      {
+        "index": 8,
+        "name": "test_insufficient_balance_raises_runtimeerror_and_preserves_balance",
+        "split": "public"
+      },
+      {
+        "index": 9,
+        "name": "test_refund_returns_balance_and_resets",
+        "split": "hidden"
+      },
+      {
+        "index": 10,
+        "name": "test_refund_on_empty_returns_zero",
+        "split": "public"
+      },
+      {
+        "index": 11,
+        "name": "test_non_int_coin_raises_typeerror",
+        "split": "hidden"
+      },
+      {
+        "index": 12,
+        "name": "test_negative_coin_raises_valueerror",
+        "split": "public"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "0673158527d1058dbe207679f42cbf4b146a74b96e500c79fa217c67cfd319b2",
+      "prompt.md": "77b6305d47dec8ed5a7f504f6edd6a4592008c697ce6e0aff6f4e2b7e0e80450",
+      "suite.py": "a4d52dc57d96548bae8b32263a69021e8c526f2dd0bc74a287e98ec139b858c5"
+    }
+  },
+  {
+    "task": "035-cron-minute",
+    "category": "parsers",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_asterisk_expands_all",
+        "split": "hidden"
+      },
+      {
+        "index": 2,
+        "name": "test_single_number",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_range",
+        "split": "hidden"
+      },
+      {
+        "index": 4,
+        "name": "test_step_over_asterisk",
+        "split": "public"
+      },
+      {
+        "index": 5,
+        "name": "test_step_over_range",
+        "split": "public"
+      },
+      {
+        "index": 6,
+        "name": "test_comma_list",
+        "split": "hidden"
+      },
+      {
+        "index": 7,
+        "name": "test_comma_list_merges_and_dedupes",
+        "split": "hidden"
+      },
+      {
+        "index": 8,
+        "name": "test_result_is_sorted",
+        "split": "hidden"
+      },
+      {
+        "index": 9,
+        "name": "test_out_of_range_raises_valueerror",
+        "split": "public"
+      },
+      {
+        "index": 10,
+        "name": "test_malformed_raises_valueerror",
+        "split": "public"
+      },
+      {
+        "index": 11,
+        "name": "test_non_string_raises_typeerror",
+        "split": "hidden"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "e7dc61c55e71dd1245bebd01ae827d3ede7830fa69fa10a7cdec9716fc44ee10",
+      "prompt.md": "2a85d7c91ce0de6d224de0a6e9153efbef9e57cef107cd3e3339afc5b764e152",
+      "suite.py": "d7364540a8b8ad475b1c6b1893cf71060a41f0f8bf9343bcde77e129bd4ff5dc"
+    }
+  },
+  {
+    "task": "036-iban",
+    "category": "validators",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_valid_uk_iban_returns_true",
+        "split": "public"
+      },
+      {
+        "index": 2,
+        "name": "test_valid_de_iban_returns_true",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_wrong_digit_breaks_checksum",
+        "split": "public"
+      },
+      {
+        "index": 4,
+        "name": "test_too_short_returns_false",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_too_long_returns_false",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_lowercase_returns_false",
+        "split": "public"
+      },
+      {
+        "index": 7,
+        "name": "test_whitespace_returns_false",
+        "split": "hidden"
+      },
+      {
+        "index": 8,
+        "name": "test_empty_string_returns_false",
+        "split": "hidden"
+      },
+      {
+        "index": 9,
+        "name": "test_non_string_raises_typeerror",
+        "split": "hidden"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "c027ad723ecc3378006c03907311b52f1a088b8eaa349377626494f19276bca8",
+      "prompt.md": "76290e02b347a24c8ef59be5bbad138333f2d2b669563c247996313b1f94abe1",
+      "suite.py": "ea1ab1dc4b49489703e8a5370ac600a75dcb0fd0b1499a2ef5fb59f8cc83e291"
+    }
+  },
+  {
+    "task": "037-pivot-table",
+    "category": "data-transforms",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_empty_rows_returns_empty_dict",
+        "split": "hidden"
+      },
+      {
+        "index": 2,
+        "name": "test_single_row",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_multiple_rows_same_cell_sum",
+        "split": "hidden"
+      },
+      {
+        "index": 4,
+        "name": "test_count_ignores_value",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_max_aggregation",
+        "split": "public"
+      },
+      {
+        "index": 6,
+        "name": "test_min_aggregation",
+        "split": "hidden"
+      },
+      {
+        "index": 7,
+        "name": "test_different_row_and_col_keys_split",
+        "split": "public"
+      },
+      {
+        "index": 8,
+        "name": "test_row_missing_key_raises_keyerror",
+        "split": "public"
+      },
+      {
+        "index": 9,
+        "name": "test_non_list_raises_typeerror",
+        "split": "hidden"
+      },
+      {
+        "index": 10,
+        "name": "test_unknown_agg_raises_valueerror",
+        "split": "public"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "f14b204e7445990e12442cc0297bd060b2b0c92d182a4feea6fdc8e62e89c469",
+      "prompt.md": "7200736b42a7336bce1107ca82c058af4b6fabd63b79408c460e6114e1047e73",
+      "suite.py": "70f2efcf5ffb99dea501d552ce0a31a25bce1ce913c0e267ca35a2bca3b30ded"
+    }
+  },
+  {
+    "task": "038-format-duration",
+    "category": "date-time",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_zero_returns_0s",
+        "split": "public"
+      },
+      {
+        "index": 2,
+        "name": "test_one_second",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_one_minute",
+        "split": "hidden"
+      },
+      {
+        "index": 4,
+        "name": "test_one_hour",
+        "split": "hidden"
+      },
+      {
+        "index": 5,
+        "name": "test_one_day",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_1h_1m_1s",
+        "split": "hidden"
+      },
+      {
+        "index": 7,
+        "name": "test_1d_no_hours",
+        "split": "public"
+      },
+      {
+        "index": 8,
+        "name": "test_1d_1h_1m_1s",
+        "split": "public"
+      },
+      {
+        "index": 9,
+        "name": "test_59_seconds",
+        "split": "public"
+      },
+      {
+        "index": 10,
+        "name": "test_59m_59s",
+        "split": "hidden"
+      },
+      {
+        "index": 11,
+        "name": "test_negative_raises_valueerror",
+        "split": "hidden"
+      },
+      {
+        "index": 12,
+        "name": "test_non_int_raises_typeerror",
+        "split": "public"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "df15d9858cd5eb48357102b8e83599aa951a6400ac687702a74971f81eb82197",
+      "prompt.md": "4b36ebe3eab119dce89b639540b6462ddbfa829a758a86fdb66edc86e822b4d7",
+      "suite.py": "bb34419974eb008f108b2e133c3c9f6884f140aa79efc1cd201bd74e8ba4d267"
+    }
+  },
+  {
+    "task": "039-token-bucket",
+    "category": "small-algorithms",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_fresh_bucket_is_full",
+        "split": "public"
+      },
+      {
+        "index": 2,
+        "name": "test_take_one_succeeds_and_deducts",
+        "split": "hidden"
+      },
+      {
+        "index": 3,
+        "name": "test_take_more_than_available_returns_false_and_no_deduct",
+        "split": "hidden"
+      },
+      {
+        "index": 4,
+        "name": "test_second_take_at_same_time_fails_after_emptying",
+        "split": "public"
+      },
+      {
+        "index": 5,
+        "name": "test_refill_after_one_second",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_refill_capped_at_capacity",
+        "split": "hidden"
+      },
+      {
+        "index": 7,
+        "name": "test_zero_capacity_raises_valueerror",
+        "split": "hidden"
+      },
+      {
+        "index": 8,
+        "name": "test_negative_refill_raises_valueerror",
+        "split": "public"
+      },
+      {
+        "index": 9,
+        "name": "test_non_int_capacity_raises_typeerror",
+        "split": "public"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "ffa8993c002ec3cb1a6ac163025c7635ed847699d53e313f0cbfbd64d8a51124",
+      "prompt.md": "e661cde14b8fd8e618154c6604f293eb52e16b681e18c5a0329c99dbeb50e3bb",
+      "suite.py": "253a188ee88b0a69c32e57fb15dbd4ab6d4225990e572eadd8cbdcaa87c9fa1c"
+    }
+  },
+  {
+    "task": "040-help-renderer",
+    "category": "cli-args",
+    "cases": [
+      {
+        "index": 1,
+        "name": "test_single_long_only_flag",
+        "split": "public"
+      },
+      {
+        "index": 2,
+        "name": "test_short_and_long_flag_pair",
+        "split": "public"
+      },
+      {
+        "index": 3,
+        "name": "test_long_option_with_value",
+        "split": "hidden"
+      },
+      {
+        "index": 4,
+        "name": "test_short_long_with_value",
+        "split": "public"
+      },
+      {
+        "index": 5,
+        "name": "test_multiple_options_aligned_to_widest",
+        "split": "hidden"
+      },
+      {
+        "index": 6,
+        "name": "test_empty_options_still_prints_header",
+        "split": "public"
+      },
+      {
+        "index": 7,
+        "name": "test_non_string_program_raises_typeerror",
+        "split": "hidden"
+      },
+      {
+        "index": 8,
+        "name": "test_non_list_options_raises_typeerror",
+        "split": "hidden"
+      }
+    ],
+    "hashes": {
+      "contract.qn": "1539a85df25a2a1fe189e27d81ef611f2e8c2deb6a2b9c02dc391adf3a49ab49",
+      "prompt.md": "40fbbee63dbe8322911c41fd4d3c09774c189cc322b6b02cfe7bfff71be0c9bf",
+      "suite.py": "ba3cc6b4bebdf0fed2bdf5d93383db223c631ecb9644b22b8d89e6435dc20893"
+    }
+  }
+]

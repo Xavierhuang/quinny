@@ -1,0 +1,75 @@
+{
+  "code_base": "a1e878b3ae8934d0d1ff21f2b6fdd8571b86e6cb",
+  "hardware": "Apple M4 / 16 GB",
+  "python": "3.13.14",
+  "pytest": "9.2.0",
+  "runtime": "llama.cpp b13591 (7ccfbb8c0)",
+  "runtime_arch": "macOS arm64",
+  "models": [
+    {
+      "id": "qwen2.5",
+      "tag": "qwen2.5:0.5b",
+      "sha256": "c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+      "quant": "Q4_K_M",
+      "bytes": 397807936
+    },
+    {
+      "id": "qwen3",
+      "tag": "qwen3:0.6b",
+      "sha256": "7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa",
+      "quant": "Q4_K_M",
+      "bytes": 522640096
+    },
+    {
+      "id": "qwen2.5-coder",
+      "tag": "qwen2.5-coder:1.5b",
+      "sha256": "29d8c98fa6b098e200069bfb88b9508dc3e85586d20cba59f8dda9a808165104",
+      "quant": "Q4_K_M",
+      "bytes": 986048576
+    },
+    {
+      "id": "deepseek-coder",
+      "tag": "deepseek-coder:6.7b",
+      "sha256": "59bb50d8116b6a1f9bfbb940d6bb946a05554e591e30c8c2429ed6c854867ecb",
+      "quant": "Q4_0",
+      "bytes": 3827819904
+    }
+  ],
+  "server": "-c 24576 -np 6 -ngl 99 -t 4 --no-webui --no-slots --reasoning off --cache-ram 256",
+  "deepseek_server": "-c 8192 -np 2 -ctk q8_0 -ctv q8_0 -fa on -ngl 99 -t 4 --no-webui --no-slots --reasoning off --cache-ram 64 --chat-template-file deepseek.jinja",
+  "resumption": {
+    "reason": "Host restarted after 109 frozen solutions. Reused recorded model completions for unfinished tasks 023 and 024.",
+    "model": "qwen2.5-coder",
+    "tasks": [23, 24, 32, 33, 34, 35, 36, 37, 38, 39, 40],
+    "primary": "-c 4096 -np 1 -ngl 99 -t 4 --no-webui --no-slots --reasoning off --cache-ram 0",
+    "fallback": "-c 4096 -np 1 -ngl 99 -t 4 --no-webui --no-slots --reasoning off --cache-ram 0 -ctk q8_0 -ctv q8_0 -fa on --chat-template-file deepseek.jinja",
+    "mode": "Sequential primary and fallback, same 4096 context per slot, one worker"
+  },
+  "temperature": 0.0,
+  "seed": 20261221,
+  "token_ceiling": 4096,
+  "draft_max_output": 896,
+  "split": "lowest floor(n/2) by SHA256(seed/task_id/test_name) for feedback",
+  "per_test_seconds": 0.5,
+  "bootstrap_samples": 20000,
+  "python_hash_seed_replay": 20261221,
+  "data_source": "local llama.cpp",
+  "baseline": "paired-20261221",
+  "primary_max_calls": 3,
+  "fallback_max_calls": 1,
+  "max_output_per_call": 896,
+  "stalls_before_fallback": 2,
+  "states": [
+    "shared draft",
+    "primary repairs",
+    "with fallback"
+  ],
+  "secondary_analysis": "Replay the repair trace up to the previous Quinny token spend on each draft. Discard an incomplete last response without changing any prompts or looking at scores.",
+  "routes": {
+    "qwen2.5": "qwen2.5-coder",
+    "qwen3": "qwen2.5-coder",
+    "qwen2.5-coder": "deepseek-coder"
+  },
+  "split_hash": "01f73b5256a01055a9c779e72529541b9320eead75ced8087e580c90cec4fac5",
+  "repair_hash": "fe765b95ab4e308f3035d96ae70ae042293f790398423f6790833d52870a317b"
+}

@@ -296,6 +296,26 @@ Nine tasks across four regimes confirmed the pattern. So the pitch is simple:
 you don't need a frontier model to ship frontier-quality code — you need a
 cheap model plus a contract it can't cheat on.
 
+### Local model repair on QuinnyBench
+
+We ran three small Qwen models on the same [40 Python tasks](quinnybench/tasks).
+Each model started from its saved drafts. The repair loop used 193 checks for
+feedback and reserved 213 for scoring.
+
+| Repair strategy | Held-out checks passed | Tasks fully solved across three models |
+|---|---:|---:|
+| Previous single revision | 316/639 (49.45%) | 17/120 |
+| Targeted repairs before handoff | 344/639 (53.83%) | 18/120 |
+| Targeted repairs with optional larger-model handoff | 452/639 (70.74%) | 35/120 |
+
+Each run had a 4,096-token cap per task, including the draft. The full loop
+used 55.9% more tokens overall than the previous single revision. An offline
+replay that allowed one repair by the original model and capped each task at
+its previous actual usage passed 343/639 checks (53.68%). One task lost a
+held-out check despite passing more feedback checks.
+
+[Try the repair command](docs/repair.md) · [Experiment report](quinnybench/results/repair-20261221/REPORT.md) · [Per-task data](quinnybench/results/repair-20261221/tasks.csv)
+
 ## The CLI
 
 | Command | What it does | Needs an LLM? |
@@ -306,6 +326,7 @@ cheap model plus a contract it can't cheat on.
 | `quinny graph <file>` | Print the task graph | no |
 | `quinny plan  <file>` | Show execution layers | no |
 | `quinny verify <file> <impl/>` | Compile `test` criteria → run them against code → gate (`--lang python`/`js`/`ts`/`go`/`swift`) | **yes** (or `--suite`, no) |
+| [`quinny repair <plan> <module.py>`](docs/repair.md) | Propose, test and keep targeted edits to a standalone Python module under a token cap | Local llama.cpp |
 | `quinny gen "<english>"` | Translate English → a `.qn` plan | **yes** |
 | `quinny build <file>` | Generate code from a `.qn` | **yes** |
 

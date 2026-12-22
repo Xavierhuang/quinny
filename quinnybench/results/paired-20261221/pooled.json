@@ -1,0 +1,39 @@
+{
+  "models": [
+    "qwen2.5",
+    "qwen3",
+    "qwen2.5-coder"
+  ],
+  "task_pairs": 120,
+  "total_hidden": 639,
+  "identical_code": 113,
+  "unique_inference_tokens": 335105,
+  "hidden_change_ci95": [
+    0.0,
+    2.35
+  ],
+  "draft": {
+    "tokens": 86368,
+    "hidden": 310,
+    "solved": 17,
+    "public": 283,
+    "input": 61837,
+    "output": 24531
+  },
+  "self": {
+    "tokens": 206729,
+    "hidden": 310,
+    "solved": 17,
+    "public": 283,
+    "input": 94551,
+    "output": 25810
+  },
+  "quinny": {
+    "tokens": 214744,
+    "hidden": 316,
+    "solved": 17,
+    "public": 285,
+    "input": 102623,
+    "output": 25753
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "qwen2.5": {
+    "tasks": 40,
+    "public": 193,
+    "hidden": 213,
+    "identical_code": 34,
+    "identical_scores": 38,
+    "self_edited": 3,
+    "quinny_edited": 6,
+    "draft": {
+      "public": 67,
+      "hidden": 59,
+      "all": 126,
+      "solved": 0,
+      "tokens": 29386,
+      "mean_tokens": 734.6,
+      "max_tokens": 1453,
+      "limits": 3
+    },
+    "self": {
+      "public": 67,
+      "hidden": 59,
+      "all": 126,
+      "solved": 0,
+      "tokens": 71061,
+      "mean_tokens": 1776.5,
+      "max_tokens": 4096,
+      "limits": 3
+    },
+    "quinny": {
+      "public": 69,
+      "hidden": 65,
+      "all": 134,
+      "solved": 0,
+      "tokens": 74122,
+      "mean_tokens": 1853.0,
+      "max_tokens": 4096,
+      "limits": 3
+    },
+    "guard": {
+      "public": 69,
+      "hidden": 65,
+      "all": 134,
+      "solved": 0,
+      "revised": 2
+    },
+    "selfguard": {
+      "public": 67,
+      "hidden": 59,
+      "all": 126,
+      "solved": 0,
+      "revised": 0
+    },
+    "hidden_change": {
+      "points": 2.82,
+      "ci95": [
+        0.0,
+        7.04
+      ],
+      "wins": 2,
+      "ties": 38,
+      "losses": 0,
+      "equal_task_points": 2.5
+    },
+    "guard_change": {
+      "points": 2.82,
+      "ci95": [
+        0.0,
+        7.04
+      ],
+      "wins": 2,
+      "ties": 38,
+      "losses": 0,
+      "equal_task_points": 2.5
+    }
+  },
+  "qwen3": {
+    "tasks": 40,
+    "public": 193,
+    "hidden": 213,
+    "identical_code": 39,
+    "identical_scores": 40,
+    "self_edited": 8,
+    "quinny_edited": 8,
+    "draft": {
+      "public": 80,
+      "hidden": 94,
+      "all": 174,
+      "solved": 3,
+      "tokens": 29350,
+      "mean_tokens": 733.8,
+      "max_tokens": 1532,
+      "limits": 2
+    },
+    "self": {
+      "public": 80,
+      "hidden": 94,
+      "all": 174,
+      "solved": 3,
+      "tokens": 70869,
+      "mean_tokens": 1771.7,
+      "max_tokens": 4096,
+      "limits": 2
+    },
+    "quinny": {
+      "public": 80,
+      "hidden": 94,
+      "all": 174,
+      "solved": 3,
+      "tokens": 73863,
+      "mean_tokens": 1846.6,
+      "max_tokens": 4096,
+      "limits": 2
+    },
+    "guard": {
+      "public": 80,
+      "hidden": 94,
+      "all": 174,
+      "solved": 3,
+      "revised": 0
+    },
+    "selfguard": {
+      "public": 80,
+      "hidden": 94,
+      "all": 174,
+      "solved": 3,
+      "revised": 0
+    },
+    "hidden_change": {
+      "points": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 40,
+      "losses": 0,
+      "equal_task_points": 0.0
+    },
+    "guard_change": {
+      "points": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 40,
+      "losses": 0,
+      "equal_task_points": 0.0
+    }
+  },
+  "qwen2.5-coder": {
+    "tasks": 40,
+    "public": 193,
+    "hidden": 213,
+    "identical_code": 40,
+    "identical_scores": 40,
+    "self_edited": 3,
+    "quinny_edited": 3,
+    "draft": {
+      "public": 136,
+      "hidden": 157,
+      "all": 293,
+      "solved": 14,
+      "tokens": 27632,
+      "mean_tokens": 690.8,
+      "max_tokens": 1029,
+      "limits": 0
+    },
+    "self": {
+      "public": 136,
+      "hidden": 157,
+      "all": 293,
+      "solved": 14,
+      "tokens": 64799,
+      "mean_tokens": 1620.0,
+      "max_tokens": 2435,
+      "limits": 0
+    },
+    "quinny": {
+      "public": 136,
+      "hidden": 157,
+      "all": 293,
+      "solved": 14,
+      "tokens": 66759,
+      "mean_tokens": 1669.0,
+      "max_tokens": 2566,
+      "limits": 0
+    },
+    "guard": {
+      "public": 136,
+      "hidden": 157,
+      "all": 293,
+      "solved": 14,
+      "revised": 0
+    },
+    "selfguard": {
+      "public": 136,
+      "hidden": 157,
+      "all": 293,
+      "solved": 14,
+      "revised": 0
+    },
+    "hidden_change": {
+      "points": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 40,
+      "losses": 0,
+      "equal_task_points": 0.0
+    },
+    "guard_change": {
+      "points": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 40,
+      "losses": 0,
+      "equal_task_points": 0.0
+    }
+  }
+}

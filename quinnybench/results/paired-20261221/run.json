@@ -1,0 +1,46 @@
+{
+  "code_base": "a1e878b3ae8934d0d1ff21f2b6fdd8571b86e6cb",
+  "hardware": "Apple M4 / 16 GB",
+  "python": "3.13.14",
+  "pytest": "9.2.0",
+  "runtime": "llama.cpp b13591 (7ccfbb8c0)",
+  "runtime_arch": "macOS arm64",
+  "models": [
+    {
+      "id": "qwen2.5",
+      "tag": "qwen2.5:0.5b",
+      "sha256": "c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515",
+      "quant": "Q4_K_M",
+      "bytes": 397807936
+    },
+    {
+      "id": "qwen3",
+      "tag": "qwen3:0.6b",
+      "sha256": "7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa",
+      "quant": "Q4_K_M",
+      "bytes": 522640096
+    },
+    {
+      "id": "qwen2.5-coder",
+      "tag": "qwen2.5-coder:1.5b",
+      "sha256": "29d8c98fa6b098e200069bfb88b9508dc3e85586d20cba59f8dda9a808165104",
+      "quant": "Q4_K_M",
+      "bytes": 986048576
+    }
+  ],
+  "server": "-c 24576 -np 6 -ngl 99 -t 4 --no-webui --no-slots --reasoning off --cache-ram 256",
+  "temperature": 0.0,
+  "seed": 20261221,
+  "token_ceiling": 4096,
+  "draft_max_output": 896,
+  "review_max_output": 1408,
+  "split": "lowest floor(n/2) by SHA256(seed/task_id/test_name) for feedback",
+  "public_feedback_chars": 560,
+  "per_test_seconds": 0.5,
+  "bootstrap_samples": 20000,
+  "python_hash_seed_replay": 20261221,
+  "original_python_hash_seed": "random",
+  "data_source": "local llama.cpp",
+  "draft_calls": 120,
+  "repair_calls": 240
+}

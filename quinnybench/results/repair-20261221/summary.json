@@ -1,0 +1,614 @@
+{
+  "qwen2.5": {
+    "public_n": 193,
+    "hidden_n": 213,
+    "local_accepted": 3,
+    "primary_calls": 76,
+    "primary_accepted": 7,
+    "handoffs": 32,
+    "fallback_accepted": 21,
+    "fallback_tokens": 26216,
+    "weak_changed": 10,
+    "final_changed": 28,
+    "limit_hits": 9,
+    "later_primary_accepted": 0,
+    "pairs": 40,
+    "draft": {
+      "public": 67,
+      "hidden": 59,
+      "solved": 0,
+      "tokens": 29386,
+      "max_tokens": 1453,
+      "mean_tokens": 734.6,
+      "rate": 27.7
+    },
+    "self": {
+      "public": 67,
+      "hidden": 59,
+      "solved": 0,
+      "tokens": 71061,
+      "max_tokens": 4096,
+      "mean_tokens": 1776.5,
+      "rate": 27.7
+    },
+    "old": {
+      "public": 69,
+      "hidden": 65,
+      "solved": 0,
+      "tokens": 74122,
+      "max_tokens": 4096,
+      "mean_tokens": 1853.0,
+      "rate": 30.52
+    },
+    "weak": {
+      "public": 81,
+      "hidden": 80,
+      "solved": 0,
+      "tokens": 97409,
+      "max_tokens": 3969,
+      "mean_tokens": 2435.2,
+      "rate": 37.56
+    },
+    "final": {
+      "public": 131,
+      "hidden": 140,
+      "solved": 5,
+      "tokens": 123625,
+      "max_tokens": 3969,
+      "mean_tokens": 3090.6,
+      "rate": 65.73
+    },
+    "capped": {
+      "public": 83,
+      "hidden": 86,
+      "solved": 0,
+      "tokens": 66819,
+      "max_tokens": 3969,
+      "mean_tokens": 1670.5,
+      "rate": 40.38
+    },
+    "capped_weak": {
+      "public": 81,
+      "hidden": 80,
+      "solved": 0,
+      "tokens": 65969,
+      "max_tokens": 3969,
+      "mean_tokens": 1649.2,
+      "rate": 37.56
+    },
+    "one_repair": {
+      "public": 81,
+      "hidden": 80,
+      "solved": 0,
+      "tokens": 61834,
+      "max_tokens": 2196,
+      "mean_tokens": 1545.8,
+      "rate": 37.56
+    },
+    "weak_gain": {
+      "points": 7.04,
+      "ci95": [
+        1.43,
+        13.82
+      ],
+      "wins": 6,
+      "ties": 34,
+      "losses": 0,
+      "equal_task_points": 6.37
+    },
+    "gain": {
+      "points": 35.21,
+      "ci95": [
+        24.29,
+        46.26
+      ],
+      "wins": 25,
+      "ties": 15,
+      "losses": 0,
+      "equal_task_points": 34.49
+    },
+    "handoff_gain": {
+      "points": 28.17,
+      "ci95": [
+        17.73,
+        39.27
+      ],
+      "wins": 20,
+      "ties": 20,
+      "losses": 0,
+      "equal_task_points": 28.12
+    },
+    "vs_self": {
+      "points": 38.03,
+      "ci95": [
+        26.47,
+        49.54
+      ],
+      "wins": 25,
+      "ties": 15,
+      "losses": 0,
+      "equal_task_points": 36.99
+    },
+    "capped_gain": {
+      "points": 9.86,
+      "ci95": [
+        2.8,
+        18.39
+      ],
+      "wins": 7,
+      "ties": 33,
+      "losses": 0,
+      "equal_task_points": 8.87
+    },
+    "capped_weak_gain": {
+      "points": 7.04,
+      "ci95": [
+        1.43,
+        13.82
+      ],
+      "wins": 6,
+      "ties": 34,
+      "losses": 0,
+      "equal_task_points": 6.37
+    }
+  },
+  "qwen3": {
+    "public_n": 193,
+    "hidden_n": 213,
+    "local_accepted": 0,
+    "primary_calls": 74,
+    "primary_accepted": 2,
+    "handoffs": 34,
+    "fallback_accepted": 18,
+    "fallback_tokens": 29050,
+    "weak_changed": 2,
+    "final_changed": 20,
+    "limit_hits": 7,
+    "later_primary_accepted": 1,
+    "pairs": 40,
+    "draft": {
+      "public": 80,
+      "hidden": 94,
+      "solved": 3,
+      "tokens": 29350,
+      "max_tokens": 1532,
+      "mean_tokens": 733.8,
+      "rate": 44.13
+    },
+    "self": {
+      "public": 80,
+      "hidden": 94,
+      "solved": 3,
+      "tokens": 70869,
+      "max_tokens": 4096,
+      "mean_tokens": 1771.7,
+      "rate": 44.13
+    },
+    "old": {
+      "public": 80,
+      "hidden": 94,
+      "solved": 3,
+      "tokens": 73863,
+      "max_tokens": 4096,
+      "mean_tokens": 1846.6,
+      "rate": 44.13
+    },
+    "weak": {
+      "public": 83,
+      "hidden": 98,
+      "solved": 3,
+      "tokens": 94018,
+      "max_tokens": 3991,
+      "mean_tokens": 2350.4,
+      "rate": 46.01
+    },
+    "final": {
+      "public": 120,
+      "hidden": 138,
+      "solved": 10,
+      "tokens": 123068,
+      "max_tokens": 4096,
+      "mean_tokens": 3076.7,
+      "rate": 64.79
+    },
+    "capped": {
+      "public": 85,
+      "hidden": 99,
+      "solved": 3,
+      "tokens": 64636,
+      "max_tokens": 3991,
+      "mean_tokens": 1615.9,
+      "rate": 46.48
+    },
+    "capped_weak": {
+      "public": 82,
+      "hidden": 96,
+      "solved": 3,
+      "tokens": 63637,
+      "max_tokens": 3991,
+      "mean_tokens": 1590.9,
+      "rate": 45.07
+    },
+    "one_repair": {
+      "public": 82,
+      "hidden": 96,
+      "solved": 3,
+      "tokens": 60088,
+      "max_tokens": 2196,
+      "mean_tokens": 1502.2,
+      "rate": 45.07
+    },
+    "weak_gain": {
+      "points": 1.88,
+      "ci95": [
+        0.0,
+        4.74
+      ],
+      "wins": 2,
+      "ties": 38,
+      "losses": 0,
+      "equal_task_points": 1.83
+    },
+    "gain": {
+      "points": 20.66,
+      "ci95": [
+        12.09,
+        30.14
+      ],
+      "wins": 18,
+      "ties": 22,
+      "losses": 0,
+      "equal_task_points": 21.19
+    },
+    "handoff_gain": {
+      "points": 18.78,
+      "ci95": [
+        10.19,
+        28.44
+      ],
+      "wins": 16,
+      "ties": 24,
+      "losses": 0,
+      "equal_task_points": 19.36
+    },
+    "vs_self": {
+      "points": 20.66,
+      "ci95": [
+        12.09,
+        30.14
+      ],
+      "wins": 18,
+      "ties": 22,
+      "losses": 0,
+      "equal_task_points": 21.19
+    },
+    "capped_gain": {
+      "points": 2.35,
+      "ci95": [
+        0.0,
+        6.05
+      ],
+      "wins": 2,
+      "ties": 38,
+      "losses": 0,
+      "equal_task_points": 2.08
+    },
+    "capped_weak_gain": {
+      "points": 0.94,
+      "ci95": [
+        0.0,
+        2.87
+      ],
+      "wins": 1,
+      "ties": 39,
+      "losses": 0,
+      "equal_task_points": 0.83
+    }
+  },
+  "qwen2.5-coder": {
+    "public_n": 193,
+    "hidden_n": 213,
+    "local_accepted": 0,
+    "primary_calls": 46,
+    "primary_accepted": 8,
+    "handoffs": 18,
+    "fallback_accepted": 8,
+    "fallback_tokens": 21548,
+    "weak_changed": 8,
+    "final_changed": 15,
+    "limit_hits": 6,
+    "later_primary_accepted": 0,
+    "pairs": 40,
+    "draft": {
+      "public": 136,
+      "hidden": 157,
+      "solved": 14,
+      "tokens": 27632,
+      "max_tokens": 1029,
+      "mean_tokens": 690.8,
+      "rate": 73.71
+    },
+    "self": {
+      "public": 136,
+      "hidden": 157,
+      "solved": 14,
+      "tokens": 64799,
+      "max_tokens": 2435,
+      "mean_tokens": 1620.0,
+      "rate": 73.71
+    },
+    "old": {
+      "public": 136,
+      "hidden": 157,
+      "solved": 14,
+      "tokens": 66759,
+      "max_tokens": 2566,
+      "mean_tokens": 1669.0,
+      "rate": 73.71
+    },
+    "weak": {
+      "public": 150,
+      "hidden": 166,
+      "solved": 15,
+      "tokens": 66548,
+      "max_tokens": 4096,
+      "mean_tokens": 1663.7,
+      "rate": 77.93
+    },
+    "final": {
+      "public": 165,
+      "hidden": 174,
+      "solved": 20,
+      "tokens": 88096,
+      "max_tokens": 4096,
+      "mean_tokens": 2202.4,
+      "rate": 81.69
+    },
+    "capped": {
+      "public": 149,
+      "hidden": 167,
+      "solved": 15,
+      "tokens": 47418,
+      "max_tokens": 2183,
+      "mean_tokens": 1185.5,
+      "rate": 78.4
+    },
+    "capped_weak": {
+      "public": 149,
+      "hidden": 167,
+      "solved": 15,
+      "tokens": 47418,
+      "max_tokens": 2183,
+      "mean_tokens": 1185.5,
+      "rate": 78.4
+    },
+    "one_repair": {
+      "public": 149,
+      "hidden": 167,
+      "solved": 15,
+      "tokens": 47418,
+      "max_tokens": 2183,
+      "mean_tokens": 1185.5,
+      "rate": 78.4
+    },
+    "weak_gain": {
+      "points": 4.23,
+      "ci95": [
+        0.0,
+        9.72
+      ],
+      "wins": 4,
+      "ties": 35,
+      "losses": 1,
+      "equal_task_points": 4.17
+    },
+    "gain": {
+      "points": 7.98,
+      "ci95": [
+        2.35,
+        14.68
+      ],
+      "wins": 7,
+      "ties": 32,
+      "losses": 1,
+      "equal_task_points": 7.75
+    },
+    "handoff_gain": {
+      "points": 3.76,
+      "ci95": [
+        0.0,
+        8.37
+      ],
+      "wins": 3,
+      "ties": 37,
+      "losses": 0,
+      "equal_task_points": 3.58
+    },
+    "vs_self": {
+      "points": 7.98,
+      "ci95": [
+        2.35,
+        14.68
+      ],
+      "wins": 7,
+      "ties": 32,
+      "losses": 1,
+      "equal_task_points": 7.75
+    },
+    "capped_gain": {
+      "points": 4.69,
+      "ci95": [
+        0.48,
+        10.14
+      ],
+      "wins": 4,
+      "ties": 36,
+      "losses": 0,
+      "equal_task_points": 4.67
+    },
+    "capped_weak_gain": {
+      "points": 4.69,
+      "ci95": [
+        0.48,
+        10.14
+      ],
+      "wins": 4,
+      "ties": 36,
+      "losses": 0,
+      "equal_task_points": 4.67
+    }
+  },
+  "pooled": {
+    "public_n": 579,
+    "hidden_n": 639,
+    "local_accepted": 3,
+    "primary_calls": 196,
+    "primary_accepted": 17,
+    "handoffs": 84,
+    "fallback_accepted": 47,
+    "fallback_tokens": 76814,
+    "weak_changed": 20,
+    "final_changed": 63,
+    "limit_hits": 22,
+    "later_primary_accepted": 1,
+    "pairs": 120,
+    "draft": {
+      "public": 283,
+      "hidden": 310,
+      "solved": 17,
+      "tokens": 86368,
+      "max_tokens": 1532,
+      "mean_tokens": 719.7,
+      "rate": 48.51
+    },
+    "self": {
+      "public": 283,
+      "hidden": 310,
+      "solved": 17,
+      "tokens": 206729,
+      "max_tokens": 4096,
+      "mean_tokens": 1722.7,
+      "rate": 48.51
+    },
+    "old": {
+      "public": 285,
+      "hidden": 316,
+      "solved": 17,
+      "tokens": 214744,
+      "max_tokens": 4096,
+      "mean_tokens": 1789.5,
+      "rate": 49.45
+    },
+    "weak": {
+      "public": 314,
+      "hidden": 344,
+      "solved": 18,
+      "tokens": 257975,
+      "max_tokens": 4096,
+      "mean_tokens": 2149.8,
+      "rate": 53.83
+    },
+    "final": {
+      "public": 416,
+      "hidden": 452,
+      "solved": 35,
+      "tokens": 334789,
+      "max_tokens": 4096,
+      "mean_tokens": 2789.9,
+      "rate": 70.74
+    },
+    "capped": {
+      "public": 317,
+      "hidden": 352,
+      "solved": 18,
+      "tokens": 178873,
+      "max_tokens": 3991,
+      "mean_tokens": 1490.6,
+      "rate": 55.09
+    },
+    "capped_weak": {
+      "public": 312,
+      "hidden": 343,
+      "solved": 18,
+      "tokens": 177024,
+      "max_tokens": 3991,
+      "mean_tokens": 1475.2,
+      "rate": 53.68
+    },
+    "one_repair": {
+      "public": 312,
+      "hidden": 343,
+      "solved": 18,
+      "tokens": 169340,
+      "max_tokens": 2196,
+      "mean_tokens": 1411.2,
+      "rate": 53.68
+    },
+    "weak_gain": {
+      "points": 4.38,
+      "ci95": [
+        1.75,
+        7.44
+      ],
+      "wins": 12,
+      "ties": 107,
+      "losses": 1,
+      "equal_task_points": 4.12
+    },
+    "gain": {
+      "points": 21.28,
+      "ci95": [
+        15.19,
+        27.65
+      ],
+      "wins": 50,
+      "ties": 69,
+      "losses": 1,
+      "equal_task_points": 21.14
+    },
+    "handoff_gain": {
+      "points": 16.9,
+      "ci95": [
+        11.53,
+        22.65
+      ],
+      "wins": 39,
+      "ties": 81,
+      "losses": 0,
+      "equal_task_points": 17.02
+    },
+    "vs_self": {
+      "points": 22.22,
+      "ci95": [
+        15.87,
+        28.75
+      ],
+      "wins": 50,
+      "ties": 69,
+      "losses": 1,
+      "equal_task_points": 21.98
+    },
+    "capped_gain": {
+      "points": 5.63,
+      "ci95": [
+        2.64,
+        9.05
+      ],
+      "wins": 13,
+      "ties": 107,
+      "losses": 0,
+      "equal_task_points": 5.21
+    },
+    "capped_weak_gain": {
+      "points": 4.23,
+      "ci95": [
+        1.7,
+        7.2
+      ],
+      "wins": 11,
+      "ties": 109,
+      "losses": 0,
+      "equal_task_points": 3.96
+    }
+  }
+}

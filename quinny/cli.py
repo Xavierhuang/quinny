@@ -6,6 +6,7 @@ Subcommands:
     graph <file>       Render the task graph as an ASCII tree.
     plan  <file>       Print execution layers (parallel groups) in order.
     verify <file> <impl>  Run acceptance tests against an implementation.
+    repair <file> <module>  Repair one Python module against a saved suite.
     gen   <request>    Translate an English request into Quinny via Claude.
     build <file>       Generate one target-language file per node (Quinny -> code).
 """
@@ -16,6 +17,7 @@ import os
 import argparse
 import json
 import sys
+import tempfile
 from dataclasses import asdict, is_dataclass
 from pathlib import Path
 
@@ -474,6 +476,58 @@ def _print_verification(results, passed: int, total: int) -> None:
                   f"  [dim](success lines advisory)[/dim]")
 
 
+def cmd_repair(args) -> int:
+    """Run a saved contract on a copy of a standalone Python module."""
+    from quinny.contract import _plan_criteria, run_suite
+    from quinny.local_model import LocalModel
+    from quinny.repair import repair_python
+
+    try:
+        if args.output.exists() or args.output.is_symlink():
+            raise ValueError(f"Output already exists: {args.output}")
+        if not args.output.parent.is_dir():
+            raise ValueError(f"Missing output directory: {args.output.parent}")
+        if args.module.suffix != ".py":
+            raise ValueError("Expected a standalone .py module")
+        if args.escalate_port == args.port:
+            raise ValueError("Choose a distinct escalation port")
+        criteria = _plan_criteria(args.file)
+        suite = args.suite.read_text()
+        spec = args.file.read_text()
+        source = args.module.read_text()
+
+        def check(candidate):
+            with tempfile.TemporaryDirectory(prefix="quinny_repair_") as directory:
+                impl = Path(directory)
+                (impl / args.module.name).write_text(candidate)
+                return run_suite(impl, suite, criteria)
+
+        result = repair_python(
+            spec, source, check, LocalModel(args.port),
+            fallback=LocalModel(args.escalate_port) if args.escalate_port is not None else None,
+            budget=args.budget, spent=args.spent, rounds=args.max_repair)
+        with args.output.open("x") as output:
+            output.write(result.source)
+    except (QuinnyParseError, GraphError, OSError, ValueError) as exc:
+        if args.json:
+            print(json.dumps({"ok": False, "error": str(exc)}))
+        else:
+            console.print(f"error: {exc}", style="red", markup=False)
+        return 2
+    ok = result.passed == result.total
+    if args.json:
+        print(json.dumps(dict(ok=ok, output=str(args.output), passed=result.passed,
+                              total=result.total, spent=result.spent, budget=args.budget,
+                              stop=result.stop, steps=[asdict(s) for s in result.steps])))
+    else:
+        for step in result.steps:
+            console.print(f"{step.stage} {step.model} {step.target}  "
+                          f"{len(step.before)} → {len(step.after)}  {step.reason}", markup=False)
+        console.print(f"{result.passed}/{result.total} passed, {result.spent}/{args.budget} tokens "
+                      f"({result.stop})  {args.output}", markup=False)
+    return 0 if ok else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="quinny",
@@ -507,6 +561,19 @@ def main(argv: list[str] | None = None) -> int:
                       help="Where to write the contract + stub (default: .).")
     scaf.add_argument("--lang", choices=["python", "js", "ts", "go", "swift"], default="python")
     scaf.add_argument("--model", default=os.environ.get("QUINNY_MODEL", "claude-haiku-4-5"))
+
+    repair = sub.add_parser("repair", help="Repair a standalone Python file using local llama.cpp.",
+                            description="Run a saved suite on generated code. Use an isolated workspace.")
+    repair.add_argument("file", type=Path, help="Quinny plan.")
+    repair.add_argument("module", type=Path, help="Python module to copy and repair.")
+    repair.add_argument("--suite", required=True, type=Path, help="Reviewed pytest acceptance suite.")
+    repair.add_argument("-o", "--output", required=True, type=Path, help="New output path.")
+    repair.add_argument("--port", type=int, required=True, help="Local llama-server port.")
+    repair.add_argument("--escalate-port", type=int, help="Second server for one stalled repair.")
+    repair.add_argument("--budget", type=int, default=4096, help="Total input and output tokens.")
+    repair.add_argument("--spent", type=int, default=0, help="Prior usage including the draft.")
+    repair.add_argument("--max-repair", type=int, default=3, help="Maximum primary model attempts.")
+    repair.add_argument("--json", action="store_true", help="Write the repair log as JSON.")
 
     ver = sub.add_parser("verify", help="Run a saved or generated acceptance suite.")
     ver.add_argument("file", type=Path, help="The .qn plan (the contract).")
@@ -577,6 +644,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.cmd == "verify":
             return cmd_verify(args.file, args.impl, args.model,
                               args.lang, args.emit, args.suite, args.json)
+        if args.cmd == "repair":
+            return cmd_repair(args)
         if args.cmd == "gen":
             return cmd_gen(args.request, args.output, args.model, args.max_retries)
         if args.cmd == "build":

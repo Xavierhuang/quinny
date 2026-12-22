@@ -1,0 +1,5 @@
+# Keep raw model replies and generated code local unless reviewed for sharing.
+/reference/
+/qwen2.5/
+/qwen2.5-coder/
+/qwen3/

@@ -1,0 +1,4 @@
+# Raw model output and generated code stay local.
+/qwen2.5/
+/qwen2.5-coder/
+/qwen3/

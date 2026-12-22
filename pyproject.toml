@@ -52,6 +52,7 @@ testpaths = ["tests"]
 
 [tool.setuptools.packages.find]
 include = ["quinny*"]
+exclude = ["quinnybench.results", "quinnybench.results.*"]
 
 [tool.setuptools.package-data]
 quinny = ["grammar.lark"]
