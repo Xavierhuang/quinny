@@ -42,6 +42,10 @@ jobs:
           python -m pip install --upgrade pip pyinstaller
           pip install -e .
           pyinstaller --clean --noconfirm quinny-arm64.spec
+      - name: Run a saved Python suite with the frozen binary
+        run: |
+          dist/quinny-arm64/quinny-arm64 verify examples/todo/todo.qn \
+            examples/todo/correct --suite examples/todo/suite.py --json
       - name: Package + checksum
         run: |
           cd dist

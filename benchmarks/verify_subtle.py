@@ -57,15 +57,12 @@ def _score(results) -> dict[int, bool]:
     return {r.criterion.index: (r.status == "PASS") for r in gating}
 
 
-def _run_variant(name: str, flags: dict, suite_path: Path | None) -> tuple[dict, dict]:
+def _run_variant(flags: dict, suite_path: Path) -> tuple[dict, dict]:
     """Return (verdict-by-criterion, ground-truth-by-criterion)."""
-    d = Path(tempfile.mkdtemp(prefix=f"subtle_{name}_"))
-    (d / "subtle_kv.py").write_text(variants.source(**flags))
-    if suite_path and suite_path.exists():
+    with tempfile.TemporaryDirectory(prefix="subtle_") as tmp:
+        d = Path(tmp)
+        (d / "subtle_kv.py").write_text(variants.source(**flags))
         results = run_saved(SPEC, d, suite_path)
-    else:
-        results = verify(SPEC, d, MODEL)
-    shutil.rmtree(d, ignore_errors=True)
     return _score(results), variants.ground_truth(flags)
 
 
@@ -125,7 +122,10 @@ def main() -> int:
     false_pass = false_fail = 0
 
     for name, flags in VARIANTS.items():
-        verdict, truth = _run_variant(name, flags, suite_path)
+        verdict, truth = _run_variant(flags, suite_path)
+        if verdict.keys() != truth.keys():
+            print(f"{name} returned unexpected criteria {sorted(verdict)}", file=sys.stderr)
+            return 1
         idxs = sorted(verdict)
         row = "".join("P" if verdict[i] else "F" for i in idxs)
         trow = "".join("P" if truth[i] else "F" for i in idxs)
@@ -142,8 +142,8 @@ def main() -> int:
     print("-" * 78)
     print(f"False-PASS (missed a subtle defect): {false_pass}   <- dangerous")
     print(f"False-FAIL (failed correct code):    {false_fail}")
-    print(f"Model: {MODEL}   Suite: {suite_path.relative_to(ROOT)}")
-    return 1 if false_pass else 0
+    print(f"Suite: {suite_path}")
+    return 1 if false_pass or false_fail else 0
 
 
 if __name__ == "__main__":

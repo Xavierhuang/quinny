@@ -5,6 +5,7 @@ Subcommands:
     check <file>       Parse + build graph; report the first error, exit non-zero.
     graph <file>       Render the task graph as an ASCII tree.
     plan  <file>       Print execution layers (parallel groups) in order.
+    verify <file> <impl>  Run acceptance tests against an implementation.
     gen   <request>    Translate an English request into Quinny via Claude.
     build <file>       Generate one target-language file per node (Quinny -> code).
 """
@@ -21,6 +22,7 @@ from pathlib import Path
 from rich.console import Console
 from rich.tree import Tree
 
+from quinny import __version__
 from quinny.graph import GraphError, TaskGraph, build_graph
 from quinny.nodes import Component, Project, Task
 from quinny.parser import QuinnyParseError, parse, parse_file
@@ -399,64 +401,86 @@ def cmd_scaffold(idea: str, out_dir: Path, lang: str, model: str) -> int:
 
 
 def cmd_verify(file: Path, impl: Path, model: str, lang: str = "python",
-               emit: Path | None = None, suite: Path | None = None) -> int:
+               emit: Path | None = None, suite: Path | None = None,
+               json_output: bool = False) -> int:
     from quinny.contract import verify, run_saved
-    if not impl.is_dir():
-        console.print(f"[red]error:[/red] {impl} is not a directory")
+
+    def invalid(message: str) -> int:
+        if json_output:
+            print(json.dumps({"ok": False, "error": message}))
+        else:
+            console.print(f"error: {message}", style="red", markup=False)
         return 2
-    if suite is not None:
-        console.print(f"Running saved {lang} suite [bold]{suite.name}[/bold] "
-                      f"against [bold]{impl}[/bold] (no LLM)…\n")
-        results = run_saved(file, impl, suite, lang=lang)
+
+    if not impl.is_dir():
+        return invalid(f"{impl} is not a directory")
+    try:
+        if suite is not None:
+            if not json_output:
+                console.print(f"Running saved {lang} suite {suite.name} against {impl} "
+                              "(no LLM)…\n", markup=False)
+            results = run_saved(file, impl, suite, lang=lang)
+        else:
+            if not json_output:
+                console.print(f"Compiling criteria from {file.name} and verifying "
+                              f"{impl} ({lang}, via {model})…\n", markup=False)
+            results = verify(file, impl, model, emit=emit, lang=lang)
+    except (QuinnyParseError, GraphError, OSError, ValueError) as exc:
+        return invalid(str(exc))
+
+    # Only concrete test criteria gate the build. Keep advisory results visible.
+    gating = [r for r in results if r.criterion.kind == "test"]
+    total = len(gating)
+    passed = sum(r.status == "PASS" for r in gating)
+    ok = passed == total
+    if json_output:
+        print(json.dumps({
+            "ok": ok, "passed": passed, "total": total,
+            "criteria": [
+                {**asdict(r.criterion), "status": r.status, "detail": r.detail}
+                for r in results
+            ],
+        }, ensure_ascii=False))
     else:
-        console.print(f"Compiling acceptance criteria from [bold]{file.name}[/bold]"
-                      f" and verifying [bold]{impl}[/bold] ({lang}, via {model})…\n")
-        results = verify(file, impl, model, emit=emit, lang=lang)
-    if not results:
-        console.print("[yellow]No test/success criteria in this plan.[/yellow]")
-        return 0
+        _print_verification(results, passed, total)
+    return 0 if ok else 1
+
+
+def _print_verification(results, passed: int, total: int) -> None:
+    from rich.markup import escape
     from rich.table import Table
+
     table = Table(show_header=True, header_style="bold")
     table.add_column("#", justify="right")
     table.add_column("kind")
     table.add_column("criterion")
     table.add_column("result")
     mark = {"PASS": "[green]✓ PASS[/green]", "FAIL": "[red]✗ FAIL[/red]",
-            "ERROR": "[red]✗ ERROR[/red]", "MISSING": "[yellow]— n/a[/yellow]"}
-    # Gate on concrete `test` criteria; `success` lines are usually high-level
-    # summaries (unfalsifiable), so they're advisory — shown, but they don't
-    # fail the build. This kills false-alarms on vague acceptance statements.
-    passed = total = 0
+            "ERROR": "[red]✗ ERROR[/red]", "MISSING": "[yellow]— MISSING[/yellow]"}
     for r in results:
         gating = r.criterion.kind == "test"
-        if gating:
-            total += 1
-            if r.status == "PASS":
-                passed += 1
         text = r.criterion.text
         kind_label = "test" if gating else "[dim]success (advisory)[/dim]"
         result = mark.get(r.status, r.status)
         if not gating:
             result = f"[dim]{result}[/dim]"
-        crit_cell = text[:66] + ("…" if len(text) > 66 else "")
-        # Show WHAT failed (expected-vs-got), not just THAT it failed — makes the
-        # gate actionable for a human or an agent iterating against it.
-        if r.status in ("FAIL", "ERROR") and r.detail:
-            crit_cell += f"\n[dim]↳ {r.detail[:80]}[/dim]"
+        crit_cell = escape(text[:66] + ("…" if len(text) > 66 else ""))
+        if r.detail:
+            crit_cell += f"\n[dim]↳ {escape(r.detail[:160])}[/dim]"
         table.add_row(str(r.criterion.index), kind_label, crit_cell, result)
     console.print(table)
     color = "green" if passed == total else ("red" if passed == 0 else "yellow")
     console.print(f"\n[{color}]{passed}/{total} gating (test) criteria satisfied[/{color}]"
                   f"  [dim](success lines advisory)[/dim]")
-    return 0 if passed == total else 1
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="quinny",
         description="Quinny — an executable specification language: verify "
-                    "code against acceptance criteria (v0.1)",
+                    "code against acceptance criteria.",
     )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     for name, help_text in [
@@ -484,22 +508,17 @@ def main(argv: list[str] | None = None) -> int:
     scaf.add_argument("--lang", choices=["python", "js", "ts", "go", "swift"], default="python")
     scaf.add_argument("--model", default=os.environ.get("QUINNY_MODEL", "claude-haiku-4-5"))
 
-    ver = sub.add_parser("verify",
-                         help="Compile a plan's test/success criteria into a "
-                              "pytest suite and run it against an implementation.")
+    ver = sub.add_parser("verify", help="Run a saved or generated acceptance suite.")
     ver.add_argument("file", type=Path, help="The .qn plan (the contract).")
     ver.add_argument("impl", type=Path, help="Directory of code to verify.")
     ver.add_argument("--model", default=os.environ.get("QUINNY_MODEL", "claude-haiku-4-5"),
                      help="Model used to compile criteria into tests.")
     ver.add_argument("--lang", choices=["python", "js", "ts", "go", "swift"], default="python",
-                     help="Target language of the implementation (python=pytest, "
-                          "js=Node's test runner, swift=swiftc compile+run).")
-    ver.add_argument("--emit", type=Path, default=None,
-                     help="Write the generated pytest suite here (review it, "
-                          "commit it, then re-run deterministically in CI).")
-    ver.add_argument("--suite", type=Path, default=None,
-                     help="Run a previously emitted suite instead of generating "
-                          "one (no LLM call).")
+                     help="Target language of the implementation (default: python).")
+    ver.add_argument("--json", action="store_true", help="Print a JSON verification report.")
+    mode = ver.add_mutually_exclusive_group()
+    mode.add_argument("--emit", type=Path, help="Save the generated suite for review and reuse.")
+    mode.add_argument("--suite", type=Path, help="Run a saved suite without calling a model.")
 
     gen = sub.add_parser("gen", help="Translate English into Quinny via Claude.")
     gen.add_argument("request", help="Natural-language description of what to build.")
@@ -557,7 +576,7 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_scaffold(args.idea, args.out_dir, args.lang, args.model)
         if args.cmd == "verify":
             return cmd_verify(args.file, args.impl, args.model,
-                              args.lang, args.emit, args.suite)
+                              args.lang, args.emit, args.suite, args.json)
         if args.cmd == "gen":
             return cmd_gen(args.request, args.output, args.model, args.max_retries)
         if args.cmd == "build":

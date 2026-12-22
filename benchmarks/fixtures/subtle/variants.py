@@ -74,7 +74,9 @@ def source(**flags: bool) -> str:
 
     # ttl deadline calculation
     if flags.get("ttl_overflow"):
-        ttl_expr = "(self.time_fn() + ttl) & 0xFFFFFFFF"
+        # Wrap the duration as signed 32-bit seconds. The monotonic clock is
+        # a float, so masking the entire deadline also broke ordinary TTLs.
+        ttl_expr = "self.time_fn() + ((ttl + 2**31) % 2**32 - 2**31)"
     else:
         ttl_expr = "self.time_fn() + ttl"
 

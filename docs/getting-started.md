@@ -1,6 +1,8 @@
 # Getting started with Quinny
 
-This walks you from install to a generated, running project in ~10 minutes.
+To try verification without an API key, start with the
+[offline example](../README.md#quickstart). This guide covers writing a plan
+and generating a project.
 
 ## 1. Install
 
@@ -25,19 +27,21 @@ component Store
 task AddTodo
     goal
         Add a todo item and return its id.
-    uses
+    depends
         Store
     input
         text
     output
         id
+    test
+        Adding the same text twice returns different IDs.
     success
         The new id is retrievable from the store.
 
 task ListTodos
     goal
         Return all todo items, newest first.
-    uses
+    depends
         Store
     output
         items
@@ -46,8 +50,8 @@ task ListTodos
 Notes:
 - The file starts with exactly one `project`.
 - `task` = a unit of work; `component` = an architectural building block.
-- `uses` / `depends` are **edges** — the target must be a name declared in the
-  same file. `uses` is for components you build on; `depends` for ordering.
+- Tasks and components can declare `depends`. Only components can declare
+  `uses`. Both fields must refer to names declared in the same file.
 - `goal` is required on every task/component. Everything else is optional but
   makes the generated code better.
 
@@ -59,9 +63,8 @@ quinny plan  todo.qn      # shows execution layers
 quinny graph todo.qn      # shows the task graph
 ```
 
-`check` is where Quinny earns its keep: if `AddTodo` said `uses Storee` (a typo),
-you'd get a **semantic error here** — for free — instead of a broken import after
-the LLM already wrote the code. Fix the `.qn` and re-run until `check` passes.
+If you misspell `Store` as `Storee` under `depends`, `check` reports the
+unknown name. Fix the `.qn` and run `check` again before generating code.
 
 ## 4. Generate the code
 

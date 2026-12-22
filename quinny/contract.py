@@ -8,9 +8,8 @@ pipeline), Quinny turns intent into an objective, model-agnostic *gate* that
 verifies whatever code you point it at. Verification is the thing LLMs are bad
 at doing for themselves, so a durable, reviewable `.qn` contract is worth having.
 
-Language targets (`--lang`): `python` (pytest) and `js` (Node's built-in
-`node:test`, no npm). The `.qn` contract is language-agnostic; only the emitted
-suite differs.
+Language targets (`--lang`) include Python, JavaScript, TypeScript, Go and
+Swift. Each runner maps its results back to the same numbered criteria.
 """
 from __future__ import annotations
 
@@ -20,9 +19,11 @@ import re
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
 
+from quinny.graph import build_graph
 from quinny.nodes import Project, ProseField
 from quinny.parser import parse_file
 from quinny._capabilities import make_client, thinking_kwargs
@@ -166,14 +167,13 @@ def _parse_go_test(out: str) -> dict[int, str]:
     return status
 
 
-def _run_go(impl_dir: Path, suite_src: str) -> str:
+def _run_go(impl_dir: Path, suite_src: str, build: Path) -> subprocess.CompletedProcess:
     """Go is package-scoped. We copy the impl's .go files (skipping main.go
     and *_test.go), drop the emitted suite next to them as
     `quinny_contract_test.go`, ensure a go.mod is present, and run
     `go test -v` in that dir. A missing go.mod would break the build, so we
     synthesize a minimal one if the impl dir doesn't have one already."""
     import shutil
-    build = Path(tempfile.mkdtemp(prefix="qgo_"))
     for go in impl_dir.glob("*.go"):
         if go.name == "main.go" or go.name.endswith("_test.go"):
             continue
@@ -191,19 +191,16 @@ def _run_go(impl_dir: Path, suite_src: str) -> str:
     else:
         (build / "go.mod").write_text("module quinny_contract\n\ngo 1.21\n")
     (build / "quinny_contract_test.go").write_text(suite_src)
-    r = subprocess.run(["go", "test", "-v", "./..."], cwd=str(build),
-                       capture_output=True, text=True, timeout=180)
-    shutil.rmtree(build, ignore_errors=True)
-    return r.stdout + r.stderr
+    return subprocess.run(["go", "test", "-v", "./..."], cwd=str(build),
+                          capture_output=True, text=True, timeout=180)
 
 
-def _run_swift(impl_dir: Path, suite_src: str) -> str:
+def _run_swift(impl_dir: Path, suite_src: str, build: Path) -> subprocess.CompletedProcess:
     """Swift is compiled: copy the implementation's declaration files, drop the
     generated test as main.swift (top-level code must live there), compile them
     together (one module — the test uses the impl's types directly, no import),
     run, and return the TAP output. A compile error means every criterion fails."""
     import shutil
-    build = Path(tempfile.mkdtemp(prefix="qswift_"))
     for sw in impl_dir.glob("*.swift"):
         if sw.name == "main.swift":
             continue
@@ -214,45 +211,63 @@ def _run_swift(impl_dir: Path, suite_src: str) -> str:
     comp = subprocess.run(["swiftc", *srcs, "-o", str(exe)],
                           capture_output=True, text=True, timeout=180)
     if comp.returncode != 0:
-        return comp.stderr        # no TAP lines → all criteria fail
-    run = subprocess.run([str(exe)], capture_output=True, text=True, timeout=60)
-    return run.stdout + run.stderr
+        return comp
+    return subprocess.run([str(exe)], capture_output=True, text=True, timeout=60)
 
 
-def _parse_pytest(out: str) -> dict[int, str]:
-    status = {}
-    for m in re.finditer(r"test_c(\d+)\b.*?(PASSED|FAILED|ERROR)", out):
-        status[int(m.group(1))] = {"PASSED": "PASS", "FAILED": "FAIL",
-                                   "ERROR": "ERROR"}[m.group(2)]
-    return status
+# Multiple parameter cases or teardown reports can share a criterion.
+_SEVERITY = {"PASS": 0, "MISSING": 1, "FAIL": 2, "ERROR": 3}
 
 
-def _detail_pytest(out: str) -> dict[int, str]:
-    """Pull the expected-vs-got line out of each failing test's `--tb=short`
-    block, so the repair loop can feed the model WHAT was wrong (not just THAT
-    it failed). Blocks are headed `____ test_cNN ____`; the `E ...` lines carry
-    the assertion (e.g. `AssertionError: assert '#ERR!' == '#DIV/0!'`)."""
-    details: dict[int, list[str]] = {}
-    cur: int | None = None
-    for line in out.splitlines():
-        h = re.match(r"^_{3,}\s*test_c(\d+)\b.*_{3,}\s*$", line)
-        if h:
-            cur = int(h.group(1))
-            details.setdefault(cur, [])
+class _RunnerError(Exception):
+    """A runner failure that cannot be assigned to an individual criterion."""
+
+
+def _parse_pytest(report: Path, indices: set[int]) -> tuple[dict[int, str], dict[int, str]]:
+    """Use pytest's JUnit report. Captured stdout can contain arbitrary text."""
+    try:
+        root = ET.parse(report)
+    except (OSError, ET.ParseError) as exc:
+        raise _RunnerError("pytest did not produce a valid JUnit report") from exc
+
+    status, details = {}, {}
+    for case in root.iter("testcase"):
+        name = case.get("name", "")
+        match = re.fullmatch(r"test_c(\d+)(?:\[.*\])?", name)
+        index = int(match[1]) if match else None
+        result, detail = "PASS", ""
+        for tag, outcome in (("error", "ERROR"), ("failure", "FAIL"), ("skipped", "MISSING")):
+            issue = case.find(tag)
+            if issue is None:
+                continue
+            result = outcome
+            detail = issue.get("message") or issue.get("type") or tag
+            if detail == "collection failure" and issue.text and issue.text.strip():
+                detail = issue.text.strip().splitlines()[-1].removeprefix("E ").strip()
+            break
+        if index not in indices:
+            if result in ("FAIL", "ERROR"):
+                raise _RunnerError(f"{name}: {detail}"[:300])
             continue
-        if cur is not None:
-            s = line.strip()
-            if s.startswith("E ") or s.startswith("E\t"):
-                details[cur].append(s[1:].strip())
-    return {i: " ".join(lines)[:300] for i, lines in details.items() if lines}
+        if index not in status or _SEVERITY[result] > _SEVERITY[status[index]]:
+            status[index] = result
+            details[index] = detail[:300]
+    return status, details
 
 
 def _parse_tap(out: str) -> dict[int, str]:
     status = {}
     for line in out.splitlines():
-        m = re.match(r"(not ok|ok)\b.*?\bc(\d+)\b", line.strip())
-        if m:
-            status[int(m.group(2))] = "PASS" if m.group(1) == "ok" else "FAIL"
+        # Node prints "ok 1 - c01" and Swift prints "ok c01".
+        match = re.match(r"^(not ok|ok)\s+(?:\d+\s+-\s+)?c(\d+)\b", line.strip())
+        if not match:
+            continue
+        index = int(match[2])
+        result = "PASS" if match[1] == "ok" else "FAIL"
+        if re.search(r"\s+#\s*(?:skip|todo)\b", line, re.IGNORECASE):
+            result = "MISSING"
+        if index not in status or _SEVERITY[result] > _SEVERITY[status[index]]:
+            status[index] = result
     return status
 
 
@@ -337,18 +352,13 @@ mutating methods need a `var`; `throws` methods need `try` inside do/catch."""
 
 LANGS = {
     "python": {
-        "system": _SYSTEM_PY, "surface": _surface_py, "parse": _parse_pytest,
-        "detail": _detail_pytest,
+        "system": _SYSTEM_PY, "surface": _surface_py,
         "suffix": "_quinny_contract_test.py",
-        "cmd": lambda p: [sys.executable, "-m", "pytest", str(p), "-v", "--tb=short",
-                          "-o", "addopts=", "-p", "no:cacheprovider"],
-        "env": lambda impl: {"PYTHONPATH": str(impl)},
     },
     "js": {
         "system": _SYSTEM_JS, "surface": _surface_js, "parse": _parse_tap,
         "suffix": ".quinny.contract.test.js",
         "cmd": lambda p: ["node", "--test", "--test-reporter=tap", str(p)],
-        "env": lambda impl: {},
     },
     "ts": {
         # Runs under `node --experimental-strip-types` (stable behind flag from
@@ -360,7 +370,6 @@ LANGS = {
         "suffix": ".quinny.contract.test.ts",
         "cmd": lambda p: ["node", "--experimental-strip-types",
                           "--test", "--test-reporter=tap", str(p)],
-        "env": lambda impl: {},
     },
     "go": {
         # Uses `go test -v` in a temp dir with the impl's .go files + the
@@ -400,51 +409,96 @@ def build_suite(spec_text: str, impl_dir: Path, criteria: list[Criterion],
     return m.group(1) if m else raw.strip()
 
 
-def run_suite(impl_dir: Path, suite_src: str, criteria: list[Criterion],
-              lang: str = "python") -> list[CriterionResult]:
+def _run_interpreted(impl_dir: Path, suite_src: str, lang: str,
+                     report: Path) -> subprocess.CompletedProcess:
     cfg = LANGS[lang]
-    status = {c.index: "MISSING" for c in criteria}
-    details: dict[int, str] = {}
-    # Compiled languages (Swift): compile the suite with the implementation, run.
-    if "compile_run" in cfg:
-        out = cfg["compile_run"](impl_dir, suite_src)
-        status.update(cfg["parse"](out))
-        if cfg.get("detail"):
-            details = cfg["detail"](out)
-        return [CriterionResult(c, status[c.index], details.get(c.index, ""))
-                for c in criteria]
-    with tempfile.NamedTemporaryFile("w", suffix=cfg["suffix"],
-                                     dir=str(impl_dir), delete=False) as fh:
-        fh.write(suite_src)
+    # Relative imports in handwritten and generated suites resolve from the impl.
+    with tempfile.NamedTemporaryFile("w", suffix=cfg["suffix"], dir=impl_dir,
+                                     delete=False, encoding="utf-8") as fh:
         suite_path = Path(fh.name)
+        fh.write(suite_src)
     try:
-        env = {**os.environ, **cfg["env"](impl_dir)}
-        try:
-            r = subprocess.run(cfg["cmd"](suite_path), cwd=str(impl_dir), env=env,
-                               capture_output=True, text=True, timeout=120)
-            out = r.stdout + r.stderr
-            status.update(cfg["parse"](out))
-            if cfg.get("detail"):
-                details = cfg["detail"](out)
-        except subprocess.TimeoutExpired:
-            # A runaway implementation (e.g. infinite recursion/loop on a cyclic
-            # input) hangs the suite. Treat every criterion as failed rather than
-            # crashing the caller — a suite that can't terminate is not passing.
-            status = {c.index: "FAIL" for c in criteria}
-            details = {c.index: "timed out (no output / non-terminating)"
-                       for c in criteria}
+        env = os.environ.copy()
+        if lang == "python":
+            env.pop("PYTEST_ADDOPTS", None)
+            env.update(PYTHONPATH=str(impl_dir), PYTHONDONTWRITEBYTECODE="1")
+            cmd = [sys.executable, "-m", "pytest", str(suite_path),
+                   "--junitxml", str(report), "--tb=short", "--color=no",
+                   "-o", "addopts=", "-p", "no:cacheprovider"]
+        else:
+            cmd = cfg["cmd"](suite_path)
+        return subprocess.run(cmd, cwd=impl_dir, env=env, capture_output=True,
+                              text=True, timeout=120)
     finally:
         suite_path.unlink(missing_ok=True)
-    return [CriterionResult(c, status[c.index], details.get(c.index, ""))
-            for c in criteria]
+
+
+def _run_checks(impl_dir: Path, suite_src: str, lang: str, work: Path,
+                indices: set[int]) -> tuple[dict[int, str], dict[int, str]]:
+    cfg = LANGS[lang]
+    report = work / "results.xml"
+    if "compile_run" in cfg:
+        proc = cfg["compile_run"](impl_dir, suite_src, work)
+    else:
+        proc = _run_interpreted(impl_dir, suite_src, lang, report)
+
+    if lang == "python":
+        if not report.exists():
+            cause = proc.stderr.strip().splitlines()
+            reason = f": {cause[-1]}" if cause else ""
+            raise _RunnerError(f"pytest did not produce a JUnit report{reason}"[:300])
+        status, details = _parse_pytest(report, indices)
+    else:
+        status, details = cfg["parse"](proc.stdout), {}
+
+    # Exit 1 is normal for failed tests, including advisory criteria. A crash
+    # or an unexplained nonzero exit must never count as a successful run.
+    failed = any(status.get(i) in ("FAIL", "ERROR") for i in indices)
+    if proc.returncode and not (proc.returncode == 1 and failed):
+        lines = (proc.stderr.strip() or proc.stdout.strip()).splitlines()
+        cause = lines[-1] if lines else "no diagnostic output"
+        raise _RunnerError(f"{lang} runner exited with {proc.returncode}: {cause}"[:300])
+    return status, details
+
+
+def run_suite(impl_dir: Path, suite_src: str, criteria: list[Criterion],
+              lang: str = "python") -> list[CriterionResult]:
+    if not criteria:
+        return []
+    try:
+        with tempfile.TemporaryDirectory(prefix="quinny_") as tmp:
+            status, details = _run_checks(impl_dir.resolve(), suite_src, lang,
+                                          Path(tmp), {c.index for c in criteria})
+    except subprocess.TimeoutExpired as exc:
+        error = f"{lang} runner timed out after {exc.timeout}s"
+    except (_RunnerError, OSError) as exc:
+        error = str(exc)
+    else:
+        results = []
+        for c in criteria:
+            detail = details.get(c.index, "")
+            if c.index not in status:
+                prefix = {"python": "test_c", "go": "TestC"}.get(lang, "c")
+                detail = f"No result for {prefix}{c.index:02d}"
+            results.append(CriterionResult(c, status.get(c.index, "MISSING"), detail))
+        return results
+    return [CriterionResult(c, "ERROR", error) for c in criteria]
+
+
+def _plan_criteria(plan_path: Path) -> list[Criterion]:
+    project = parse_file(plan_path)
+    build_graph(project)
+    criteria = extract_criteria(project)
+    # Avoid executing code or spending tokens on a gate that can only score 0/0.
+    if not any(c.kind == "test" for c in criteria):
+        raise ValueError("Verification requires at least one test criterion. "
+                         "Success criteria are advisory.")
+    return criteria
 
 
 def verify(plan_path: Path, impl_dir: Path, model: str,
            emit: Path | None = None, lang: str = "python") -> list[CriterionResult]:
-    project = parse_file(plan_path)
-    criteria = extract_criteria(project)
-    if not criteria:
-        return []
+    criteria = _plan_criteria(plan_path)
     suite = build_suite(plan_path.read_text(), impl_dir, criteria, model, lang)
     if emit is not None:
         emit.write_text(suite if suite.endswith("\n") else suite + "\n")
@@ -455,6 +509,5 @@ def run_saved(plan_path: Path, impl_dir: Path, suite_path: Path,
               lang: str = "python") -> list[CriterionResult]:
     """Re-run a previously emitted suite — no LLM call. Emit once, review, then
     run deterministically forever (this is how you lock a contract into CI)."""
-    project = parse_file(plan_path)
-    criteria = extract_criteria(project)
+    criteria = _plan_criteria(plan_path)
     return run_suite(impl_dir, suite_path.read_text(), criteria, lang)

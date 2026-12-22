@@ -79,8 +79,18 @@ def json_to_ast(source: str | dict) -> Project:
     data = json.loads(source) if isinstance(source, str) else source
     if not isinstance(data, dict) or "project" not in data or "declarations" not in data:
         raise JsonPlanError("Plan must be an object with `project` and `declarations`.")
-    decls = tuple(_decl_from_json(d) for d in data["declarations"])
+    if not isinstance(data["project"], str) or not data["project"]:
+        raise JsonPlanError("Expected a project name.")
+    decls = _declarations(data["declarations"])
     return Project(name=data["project"], declarations=decls)
+
+
+def _declarations(items: list, kind: str | None = None) -> tuple[Task | Component, ...]:
+    if not isinstance(items, list) or not all(isinstance(d, dict) for d in items):
+        raise JsonPlanError("Expected an array of declaration objects.")
+    if kind and any(d.get("kind") != kind for d in items):
+        raise JsonPlanError(f"Expected {kind} declarations in sub{kind}s.")
+    return tuple(_decl_from_json(d) for d in items)
 
 
 def _decl_from_json(node: dict) -> Task | Component:
@@ -93,21 +103,23 @@ def _decl_from_json(node: dict) -> Task | Component:
 
     fields: list[Field] = []
     goal = node.get("goal")
+    if goal is not None and not isinstance(goal, str):
+        raise JsonPlanError(f"{name}.goal must be a string.")
     if goal:
         fields.append(ProseField(kind="goal", lines=(goal,)))
-    for prose_kind in ("constraint", "test", "success"):
-        if node.get(prose_kind):
-            fields.append(ProseField(kind=prose_kind,
-                                     lines=tuple(node[prose_kind])))
-    for name_kind in ("input", "output", "depends", "uses"):
-        if node.get(name_kind):
-            fields.append(NameField(kind=name_kind,
-                                    names=tuple(node[name_kind])))
+    for key in ("constraint", "test", "success", "input", "output", "depends", "uses"):
+        values = node.get(key, [])
+        if not isinstance(values, list) or not all(isinstance(v, str) for v in values):
+            raise JsonPlanError(f"{name}.{key} must be an array of strings.")
+        if not values:
+            continue
+        if key in ("constraint", "test", "success"):
+            fields.append(ProseField(kind=key, lines=tuple(values)))
+        else:
+            fields.append(NameField(kind=key, names=tuple(values)))
 
-    subtasks = tuple(_decl_from_json(x) for x in node.get("subtasks", [])
-                     if x.get("kind") == "task")
-    subcomponents = tuple(_decl_from_json(x) for x in node.get("subcomponents", [])
-                          if x.get("kind") == "component")
+    subtasks = _declarations(node.get("subtasks", []), "task")
+    subcomponents = _declarations(node.get("subcomponents", []), "component")
 
     if kind == "task":
         return Task(name=name, fields=tuple(fields),

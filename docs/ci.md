@@ -1,11 +1,20 @@
 # Running `quinny verify` in CI
 
-The reliable way to gate a repo on an acceptance contract is the
-**emit → review → run** flow. You generate the test suite once (with an LLM),
-read it, commit it, and from then on CI runs it deterministically with **no model
-and no API key**.
+Commit the contract and a reviewed suite together. With `--suite`, Quinny runs
+the tests locally without a model or API key. The
+[Todo example](../examples/todo) includes a passing and a failing implementation
+you can use to try this workflow.
 
-## 1. Generate and commit the contract suite (once, locally)
+## 1. Prepare the suite
+
+To work offline, write pytest functions named `test_c01`, `test_c02`, and so
+on. Count every nonempty `test` and `success` line in declaration order,
+starting at 1. The suite runs from the implementation directory, so it can
+import the same modules as the code under test.
+
+Alternatively, use `--emit` with a configured model. This command generates
+and immediately executes code. Use an isolated environment with only the
+permissions your tests need.
 
 ```bash
 quinny verify spec.qn ./src --emit contract_test.py
@@ -13,8 +22,7 @@ quinny verify spec.qn ./src --emit contract_test.py
 git add spec.qn contract_test.py && git commit -m "Add acceptance contract"
 ```
 
-`contract_test.py` is now a normal, reviewed pytest file. It's the enforceable
-form of `spec.qn`'s `test` criteria.
+Run the saved suite locally with `quinny verify spec.qn ./src --suite contract_test.py`.
 
 ## 2. Add the GitHub Action
 
@@ -32,32 +40,41 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install quinny
-        run: pip install quinny
+      - name: Install Quinny and the Python runner
+        run: python -m pip install quinny pytest
       - name: Verify the implementation against the contract
         # --suite re-runs the committed suite: deterministic, NO LLM, NO secret.
         run: quinny verify spec.qn ./src --suite contract_test.py
 ```
 
-`quinny verify` exits non-zero if any gating (`test`) criterion fails, so the job
-goes red exactly when the implementation drifts from the spec — whether a human,
-Claude Code, or Cursor wrote the drift.
+Install your implementation's dependencies in the same environment. Use a
+trusted suite and implementation. Both run with the job's permissions.
 
-## 3. Re-generate only when the spec changes
+## Reports
 
-When you edit `spec.qn`, regenerate and re-review:
+Add `--json` to write one JSON object to stdout. The exit code is the same
+as for the terminal table.
 
 ```bash
-quinny verify spec.qn ./src --emit contract_test.py
-git add spec.qn contract_test.py && git commit -m "Update contract"
+quinny verify spec.qn ./src --suite contract_test.py --json > report.json
 ```
 
-Everyday CI never calls a model — it just runs the committed suite. You pay for
-the LLM once per spec change, not once per push.
+| Exit | Meaning |
+| --- | --- |
+| 0 | All required `test` criteria passed. |
+| 1 | A required check failed, produced an error, was skipped or had no result. |
+| 2 | Input error, such as an invalid plan, missing suite or no required tests. |
 
-## Notes
+The report includes `ok`, `passed`, `total` and `criteria`. Verification requires
+at least one `test` line. The `success` lines are advisory and do not count
+toward the totals. Each row includes `index`, `node`, `kind`, `text`,
+`status` and `detail`. A row can be `PASS`, `FAIL`, `ERROR` or `MISSING`.
+If a Python test is parameterized, every case must pass. A skipped case or
+an absent test produces `MISSING`. An invalid plan or path produces an
+object with `ok` set to `false` and an `error` message.
 
-- Concrete `test` lines gate the build; `success` summaries are advisory.
-- Reliability of the generated gate is measured in
-  [`benchmarks/verify_usability.py`](../benchmarks/verify_usability.py):
-  0 false-passes, 0 false-fails, 100% accuracy against known-defect implementations.
+## Updating the contract
+
+When you add, remove, reorder or edit criteria, update the matching tests
+and review the mapping again. Quinny matches criteria by number. Commit
+both files together so CI runs the suite for that revision.

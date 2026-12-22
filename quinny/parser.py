@@ -175,8 +175,14 @@ def parse_file(path: str | Path) -> Project:
         is_json = stripped.startswith("{")
     if is_json:
         # Lazy import — keeps parser.py's core Lark dependency chain small.
-        from quinny.json_format import json_to_ast
-        return json_to_ast(text)
+        from json import JSONDecodeError
+        from quinny.json_format import JsonPlanError, json_to_ast
+        try:
+            project = json_to_ast(text)
+        except (JSONDecodeError, JsonPlanError) as exc:
+            raise QuinnyParseError(str(exc)) from exc
+        _check_unique_declarations(project)
+        return project
     return parse(text)
 
 

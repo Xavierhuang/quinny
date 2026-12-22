@@ -2,6 +2,8 @@
 
 **An executable specification language.**
 
+[Try the offline example](#quickstart) · [Use Quinny in CI](docs/ci.md) · [Language reference](docs/LANGUAGE_SPEC.md)
+
 ![The Quinny verify loop](docs/quinnyloop.png)
 
 Created by **[LingCode Baby](https://lingcode.dev/baby.html)** — a macOS IDE
@@ -78,54 +80,63 @@ The installer honors `QUINNY_METHOD=pip|binary`, `QUINNY_VERSION=vX.Y.Z`, and
 [GitHub Release](https://github.com/Xavierhuang/quinny/releases). From source:
 `git clone … && cd quinny && pip install -e .`. Requires Python 3.10+.
 
-## Quickstart: verify an implementation against intent
+## Quickstart
 
-Write `todo.qn` — note the concrete `test` lines, they're the contract:
+Try [the Todo example](examples/todo) without a model or an API key. From a
+source checkout with Python 3.10 or newer, install Quinny in a virtual environment
+and run the saved tests.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+cd examples/todo
+quinny check todo.qn
+quinny verify todo.qn correct --suite suite.py
+```
+
+All three checks pass. Now run the same suite against an implementation with
+a bug.
+
+```bash
+quinny verify todo.qn broken --suite suite.py --json
+```
+
+This command intentionally exits with code `1`. The report shows `2` of `3`
+checks passed. The third test catches a reused ID. After deleting item 2,
+the broken store assigns ID 2 again because it counts the remaining items.
+
+Here is the complete [contract](examples/todo/todo.qn). Each line under
+`test` corresponds to one function in [suite.py](examples/todo/suite.py).
 
 ```
 project TodoService
 
 component Store
     goal
-        In-memory store mapping ids to todo items.
+        Keep an in-memory mapping of integer IDs to todo items.
 
 task AddTodo
     goal
-        Add a todo item and return its integer id; ids never repeat.
-    uses
+        Add and remove todos without reusing IDs.
+    depends
         Store
     test
-        add("milk") returns an int; adding again returns a different id.
-    test
-        A removed id is no longer listed.
+        Adding the same text twice returns distinct integer IDs.
+        Removing an item leaves only the other items in the store.
+        Adding an item after removal never reuses an earlier ID.
 ```
 
-Validate the spec itself (no LLM, no key needed):
-
-```bash
-quinny check todo.qn      # ✓ parses + graph is valid (missing deps, cycles)
-```
-
-Then verify any implementation directory against the contract:
-
-```bash
-quinny verify todo.qn ./my_impl/           # compiles `test` criteria, runs them
-quinny verify todo.qn ./my_impl/ --emit contract_test.py   # save the suite…
-quinny verify todo.qn ./my_impl/ --suite contract_test.py  # …then re-run it, no LLM
-```
-
-Output is a per-criterion PASS/FAIL table and a gate exit code. The
-**emit → review → `--suite`** flow locks the generated suite into a committed file
-so CI runs it deterministically, with no model in the loop — see
-**[docs/ci.md](docs/ci.md)** for the ready-to-copy GitHub Action.
+For your own project, you can write a suite by hand or generate and run one
+with `quinny verify spec.qn ./src --emit contract_test.py`. Generation requires
+[credentials](#credentials). Review the tests before committing them, then
+[run the saved suite in CI](docs/ci.md).
 
 ### How reliable is the gate?
 
-**In plain terms: across ~85 implementations — some correct, some deliberately
-broken, some shaped like real CVEs — verify flagged every broken one and never
-once passed a bad one.** The few times it disagreed with a human-written suite,
-it was being *stricter*, not letting a bug through. The measured detail, five
-benchmarks in [`benchmarks/`](benchmarks/):
+The results below describe the implementations and suites in
+[`benchmarks/`](benchmarks/). For your own project, review each numbered test
+and try a known defect to confirm that the right check fails.
 
 **Synthetic** — implementations with known, exact defects (`verify_usability.py`):
 
@@ -149,8 +160,8 @@ structure, a formula engine, a 9-module interpreter), verify's gate vs an
 
 **Determinism** (`verify_determinism.py`) — emit a suite once, then re-run it via
 `--suite`: **60 re-runs, zero verdict drift** (correct impl 6/6 every run, broken
-0/6 every run). A committed suite is a plain pytest file — no model, no flakiness,
-safe to gate CI on.
+0/6 every run). A saved suite removes variation from generation. Its results
+still depend on your implementation, tests and environment.
 
 **OSS-bug shapes** (`verify_oss_bugs.py`) — 5 fixtures modeled on real-world
 CVE-shaped patterns (negative-quantity checkout, coupon stacking, zip-slip
@@ -180,8 +191,8 @@ path traversal, session-token expiry ignored, rate-limit off-by-one):
 | 500  | 32.4s | 22 | 500/500   | 100% |
 | 1000 | 65.7s | 18 | 1000/1000 | 100% |
 
-The committed suite path (`--suite`, no model) has no scale limit and
-re-runs flat at ~0.3s regardless of N.
+The committed suite path (`--suite`) skips model generation. Its runtime
+depends on the runner and the work each test performs.
 
 **Subtle-bug classes** (`verify_subtle.py`) — 6 defect variants each targeting
 one criterion: off-by-one at capacity, silent NaN in aggregation, unicode
@@ -194,8 +205,11 @@ The kind of bug humans reliably miss in review:
 | Surgical FAIL (exact criterion the defect targets) | 6 / 6 |
 | False-FAIL on correct impl | 0 |
 
-After one emit, the committed suite (`benchmarks/fixtures/subtle/suite.py`)
-runs offline forever — the pattern you'd use in CI.
+Reproduce these six cases offline from the repository root.
+
+```bash
+python benchmarks/verify_subtle.py --suite benchmarks/fixtures/subtle/suite.py
+```
 
 **Real-OSS** (`verify_real_oss.py`) — the strongest single data point in the
 suite: verify pointed at [`cachetools`](https://github.com/tkem/cachetools)
@@ -295,8 +309,8 @@ cheap model plus a contract it can't cheat on.
 | `quinny gen "<english>"` | Translate English → a `.qn` plan | **yes** |
 | `quinny build <file>` | Generate code from a `.qn` | **yes** |
 
-`quinny verify` flags: `--emit <path>` (save the suite), `--suite <path>` (re-run a
-saved suite with no LLM), `--model <m>`.
+Use `--emit <path>` to save a generated suite or `--suite <path>` to run a
+saved suite offline. Add `--json` for a [machine-readable report](docs/ci.md#reports).
 
 ## Credentials
 
@@ -307,8 +321,7 @@ or point at any Anthropic-compatible proxy with `ANTHROPIC_BASE_URL` +
 
 ## The language
 
-Ten keywords, indentation-sensitive, no loops or variables — those belong to the
-target language:
+Quinny uses indentation for structure. The implementation handles loops and variables.
 
 ```
 project    task       component
@@ -324,16 +337,12 @@ With Claude Code: **[docs/claude-code.md](docs/claude-code.md)**.
 
 ## Status
 
-Solid: the language + parser + graph validation, and **`quinny verify`** (the
-acceptance-contract engine). Experimental: `gen`, `build`.
-
-Roadmap: verification targets beyond pytest/Python (JS, Go, …); a packaged GitHub
-Action for `quinny verify` (the pattern is in [docs/ci.md](docs/ci.md) today);
-a JSON plan format for dependency-free tooling.
+Quinny reads `.qn` and JSON plans. The verification runners support Python,
+JavaScript, TypeScript, Go and Swift. The `gen` and `build` commands are experimental.
 
 ## Contributing
 
-Issues and PRs welcome. Please keep the language small (10 keywords on purpose)
+Issues and PRs welcome. Please keep the language small
 and add a test for any parser/graph/validator change.
 
 ## License

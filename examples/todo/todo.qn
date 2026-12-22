@@ -1,0 +1,15 @@
+project TodoService
+
+component Store
+    goal
+        Keep an in-memory mapping of integer IDs to todo items.
+
+task AddTodo
+    goal
+        Add and remove todos without reusing IDs.
+    depends
+        Store
+    test
+        Adding the same text twice returns distinct integer IDs.
+        Removing an item leaves only the other items in the store.
+        Adding an item after removal never reuses an earlier ID.
